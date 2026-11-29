@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Supervised Session-Graph Recommendation with SR-GNN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: 48in 36in; margin: 0; }
+    html { font-size: 32px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e2e8f0; color: #243e61; font-family: Inter, Arial, sans-serif; }
+    h1, h2, h3, p, figure { margin: 0; }
+    .poster-canvas { width: 48in; height: 36in; min-width: 48in; min-height: 36in; background: white; padding: 72px 90px 48px; display: grid; grid-template-rows: 365px 1fr 100px; gap: 48px; }
+    .header { display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 22px; border-bottom: 3px solid #e2e8f0; padding-bottom: 34px; }
+    .header h1 { font-size: 3.8rem; font-weight: 700; line-height: 1.12; letter-spacing: -3px; color: #1b365d; }
+    .subtitle { font-size: 2rem; font-weight: 500; line-height: 1.3; color: #1b365d; }
+    .authors { font-size: 1.8rem; line-height: 1.3; color: #334155; }
+    .columns { min-height: 0; display: grid; grid-template-columns: 1fr 1.14fr 1.08fr; gap: 0; }
+    .column { display: flex; flex-direction: column; gap: 36px; min-height: 0; padding: 0 42px; }
+    .column:first-child { padding-left: 0; }
+    .column:last-child { padding-right: 0; }
+    .column + .column { border-left: 3px solid #e2e8f0; }
+    .left { justify-content: space-between; }
+    .card { min-height: 0; display: flex; flex-direction: column; gap: 28px; flex-shrink: 0; }
+    .section-title { background: #1b365d; color: white; align-self: flex-start; padding: 13px 18px; font-size: 1.6rem; line-height: 1.2; font-weight: 700; border-radius: 2px; letter-spacing: -.5px; }
+    .body, .bullets { font-size: 1.18rem; line-height: 1.55; color: #243e61; }
+    .bullets { margin: 0; padding-left: 35px; display: flex; flex-direction: column; gap: 20px; }
+    .body strong, .bullets strong { font-weight: 700; color: #1b365d; }
+    .stack { display: flex; flex-direction: column; gap: 24px; }
+    .callout { padding: 24px 26px; background: #f1f5f9; border-left: 6px solid #1b365d; font-size: 1.18rem; line-height: 1.5; color: #1b365d; }
+    .rq-list { display: grid; grid-template-columns: 78px 1fr; gap: 18px 14px; font-size: 1.15rem; line-height: 1.5; }
+    .rq-list b { color: #1b365d; font-weight: 700; }
+    .setup { margin-top: 0; }
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+    .setup-item { border-left: 4px solid #d8e2ed; padding-left: 18px; font-size: 1.08rem; line-height: 1.5; }
+    .setup-item b { display: block; margin-bottom: 7px; color: #1b365d; }
+    .protocol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .protocol-item { padding: 16px 18px; border-left: 5px solid #1b365d; background: #f1f5f9; font-size: 1rem; line-height: 1.4; }
+    .protocol-item strong { display: block; margin-bottom: 4px; color: #1b365d; font-size: 1.08rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pill { padding: 9px 15px; border-radius: 7px; font-size: .95rem; line-height: 1.35; font-weight: 600; }
+    .green { background: #ecfdf5; color: #065f46; }
+    .amber { background: #fff7ed; color: #9a3412; }
+    .blue { background: #eff6ff; color: #1e40af; }
+    .purple { background: #faf5ff; color: #6b21a8; }
+    .deck { font-size: 1.12rem; line-height: 1.45; font-weight: 500; color: #475569; }
+    .figure { display: flex; flex-direction: column; gap: 18px; }
+    .figure img { display: block; width: 100%; object-fit: contain; }
+    .caption { font-size: 1rem; line-height: 1.45; color: #475569; }
+    .heatmap img { height: 660px; }
+    .center { gap: 36px; }
+    .center .findings { gap: 26px; }
+    .alert { display: flex; flex-direction: column; gap: 18px; text-align: center; padding: 0 28px; }
+    .alert h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.4; border-radius: 60px; background: #fde99a; padding: 18px 24px; color: #1b365d; }
+    .alert p { font-size: 1.15rem; line-height: 1.5; color: #1b365d; }
+    .alert strong { font-weight: 700; }
+    .curves img { height: 570px; }
+    .cross { flex: 1; gap: 24px; }
+    .cross .bullets { gap: 16px; font-size: 1.08rem; }
+    .right { gap: 36px; }
+    .objective { font-size: 1.45rem; line-height: 1.4; text-align: center; font-weight: 600; color: #1b365d; }
+    .flowchart { display: grid; grid-template-columns: 1fr 38px 1fr 38px 1fr; gap: 10px; align-items: stretch; }
+    .node { background: #edf3f9; border: 2px solid #bfcddd; padding: 18px 10px; text-align: center; font-size: 1.06rem; line-height: 1.4; font-weight: 600; color: #1b365d; display: flex; justify-content: center; align-items: center; min-height: 110px; }
+    .node.dark { background: #1b365d; color: white; border-color: #1b365d; }
+    .arrow { align-self: center; text-align: center; color: #8ba0b8; font-size: 1.5rem; }
+    .turn { grid-column: 5; text-align: center; color: #8ba0b8; font-size: 1.3rem; line-height: 1; height: 22px; }
+    .formula { display: grid; grid-template-columns: 1.05fr 1.65fr; gap: 22px; align-items: center; background: #f1f5f9; border-left: 6px solid #1b365d; padding: 18px 22px; }
+    .formula .equation { font-size: 1.15rem; line-height: 1.5; font-weight: 600; color: #1b365d; text-align: center; }
+    .formula p + p { margin-top: 0; }
+    .formula .body { font-size: 1.08rem; line-height: 1.5; }
+    .solution { gap: 16px; }
+    .table-wrap { flex-shrink: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .73rem; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    th, td { text-align: center; padding: 7px 4px; border-bottom: 2px solid #e2e8f0; }
+    th { font-weight: 700; color: #1b365d; }
+    td { color: #334155; }
+    thead th { background: #eef3f8; }
+    th:first-child, td:first-child { text-align: left; padding-left: 8px; }
+    thead th:first-child { width: 26%; }
+    .dataset th { font-size: .86rem; padding: 10px 8px 7px; border-bottom: 2px solid #b5c6d8; background: white; }
+    .reference td:first-child, .ssl td:first-child { font-weight: 600; color: #1b365d; }
+    .benchmark { gap: 18px; }
+    .table-note { font-size: .72rem; line-height: 1.35; color: #64748b; }
+    .summary-grid { display: flex; flex-direction: column; gap: 14px; }
+    .summary-item { padding: 17px 20px; background: #f1f5f9; border-left: 6px solid #1b365d; font-size: 1rem; line-height: 1.42; color: #334155; }
+    .summary-item strong { display: block; color: #1b365d; font-size: 1.08rem; margin-bottom: 4px; }
+    .summary-note { font-size: .82rem; line-height: 1.4; color: #64748b; }
+    .insights { flex: 1; gap: 18px; }
+    .insights .bullets { gap: 13px; font-size: 1rem; }
+    .conclusion { margin-top: auto; padding: 22px 24px; background: #f1f5f9; border-left: 6px solid #1b365d; font-size: 1.12rem; line-height: 1.45; font-weight: 600; color: #1b365d; }
+    .small-note { font-size: 1rem; line-height: 1.5; color: #64748b; }
+    .limitations { font-size: .9rem; line-height: 1.45; color: #64748b; }
+    .footer { border-top: 2px solid #e2e8f0; padding-top: 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; font-size: .85rem; line-height: 1.35; color: #64748b; }
+    .footer .refs { text-align: right; }
+    .footer a { color: inherit; text-decoration: none; }
+    @media print { html, body { width: 48in; height: 36in; background: white; } * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .poster-canvas { break-inside: avoid; } .card, figure, .alert { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main class="poster-canvas" aria-label="48 by 36 inch research poster">
+  <header class="header">
+    <h1>Self-Supervised Session-Graph Recommendation with SR-GNN</h1>
+    <p class="subtitle">Evaluating Clickstream Noise Robustness &amp; Recency-Aware Contrastive Regularization</p>
+    <p class="authors">Alekhya Nadimpalli · Bhaskar Mahajan · Rylan Lewis · Shwetha Sadanand · Yash Jain</p>
+  </header>
+  <div class="columns">
+    <div class="column left">
+      <section class="card"><h2 class="section-title">Problem &amp; Research Gap</h2><p class="body">Anonymous sessions provide little history. SR-GNN captures item transitions, but missing or unrelated clicks can distort graph propagation and attention.</p><p class="body">Graph self-supervision may regularize session representations. We test whether preserving recent intent during augmentation helps under a controlled, budget-matched comparison.</p><div class="callout">Can recency-aware SSL improve robustness without sacrificing next-item accuracy?</div></section>
+      <section class="card"><h2 class="section-title">Research Objectives</h2><div class="rq-list"><b>RQ1</b><p>Compare SR-GNN and SASRec under the same chronological, leak-free evaluation.</p><b>RQ2</b><p>Measure sensitivity to deletion, substitution, and mixed clickstream noise.</p><b>RQ3</b><p>Compare budget-matched uniform and recency-aware SSL, including negative masking, across five seeds.</p></div></section>
+      <section class="card setup"><h2 class="section-title">Experimental Setup</h2><div class="setup-grid"><div class="setup-item"><b>Benchmarks</b>Diginetica: 42,068 candidates; 60,411 test examples.<br>RetailRocket: 45,967 candidates; 58,052 test examples.</div><div class="setup-item"><b>Models</b>SR-GNN, SASRec, SR-GNN-DA (deletion-augmented control), uniform SSL, and recency-aware SSL.</div><div class="setup-item"><b>Fixed test corruptions</b>Deletion, substitution, and mixed noise at 5%, 10%, and 20%. Held-out targets never change.</div><div class="setup-item"><b>Repeated trials</b>Seeds 2024–2028. We report means and standard deviations without selecting a favorable seed.</div></div><p class="small-note">Strict chronological split · 7-day validation/test windows for Diginetica · 14-day windows for RetailRocket</p></section>
+      <section class="card"><h2 class="section-title">Evaluation Protocol</h2><div class="protocol-grid"><div class="protocol-item"><strong>Recall@20</strong>Was the held-out item retrieved in the top 20?</div><div class="protocol-item"><strong>MRR@20</strong>How highly was the held-out item ranked?</div><div class="protocol-item"><strong>Fixed targets</strong>Only observed prefixes are corrupted.</div><div class="protocol-item"><strong>Five seeds</strong>Report means and standard deviations.</div></div></section>
+    </div>
+    <div class="column center">
+      <section class="card findings"><h2 class="section-title">Noise Robustness Results</h2><p class="deck">SR-GNN noise sensitivity across corruption rates · mean ± standard deviation over 5 seeds</p><figure class="figure heatmap"><img src="poster-revised-assets/noise_sensitivity.png" alt="SR-GNN Recall decrease across deletion, mixed, and substitution corruption rates"><figcaption class="caption"><strong>Figure 1.</strong> Performance degrades as corruption increases; substitution is consistently more damaging than deletion.</figcaption></figure></section>
+      <aside class="alert"><h2>Foreign clicks hurt far more than missing clicks</h2><p><strong>Diginetica at 20% corruption:<br>substitution −17.72% · deletion −2.26%</strong><br>Approximately 7.9× greater relative Recall degradation.</p></aside>
+      <section class="card cross"><h2 class="section-title">SR-GNN Intervention Effects</h2><p class="deck">Percentage-point change from plain SR-GNN · 5 seeds (2024–2028)</p><figure class="figure curves"><img src="poster-revised-assets/intervention_effects.png" alt="Heatmaps of SR-GNN intervention effects on clean and corrupted Recall and MRR"><figcaption class="caption"><strong>Figure 2.</strong> Positive values improve on SR-GNN; negative values are worse. “Noisy” averages the nine fixed test conditions.</figcaption></figure><ul class="bullets"><li><strong>Diginetica did not improve:</strong> Every tested intervention remained at or below plain SR-GNN on the displayed metrics.</li><li><strong>RetailRocket Recall gains were small:</strong> SR-GNN-DA and SSL variants improved Recall, while MRR changes stayed near zero.</li><li><strong>No consistent recency advantage:</strong> Recency-aware deletion did not reliably outperform budget-matched uniform deletion.</li></ul></section>
+    </div>
+    <div class="column right">
+      <section class="card solution"><h2 class="section-title">Tested SSL Extension</h2><p class="objective">Recency-Aware Contrastive Learning<br>L<sub>total</sub> = L<sub>rec</sub> + λ L<sub>ssl</sub></p><div class="flowchart" role="img" aria-label="Clean session to two graph views to shared SR-GNN encoder and contrastive loss"><div class="node">Clean session<br>prefix</div><div class="arrow">→</div><div class="node">Two graph<br>views</div><div class="arrow">→</div><div class="node">Shared SR-GNN<br>encoder</div><div class="turn">↓</div><div class="node dark">Recommendation<br>+ InfoNCE loss</div><div class="arrow">←</div><div class="node">Negative<br>masking</div><div class="arrow">←</div><div class="node">View<br>representations</div></div><div class="formula"><p class="equation">w<sub>i</sub> = ((M − i) / (M − 1))<sup>γ</sup></p><p class="body">For a prefix with <strong>M transitions</strong>, eligible positions i = 1,…,M − 1 use recency weights with <strong>γ = 2</strong>. Both methods use the <strong>same 20% deletion budget</strong> and protect the transition entering the final observed item. λ = 0.01; InfoNCE temperature τ = 0.2.</p></div><p class="body"><strong>Identical-pair masking:</strong> Unchanged pairs are removed as InfoNCE anchors and negative candidates. Recommendation loss still uses every training example.</p></section>
+      <section class="card benchmark"><h2 class="section-title">Five-Seed Summary</h2><p class="deck">Paired experiments using seeds 2024–2028</p><div class="summary-grid">
+        <div class="summary-item"><strong>SASRec was strongest overall</strong>Compared with SR-GNN, clean Recall@20 was +2.63 pp on Diginetica and +2.77 pp on RetailRocket. SASRec also led the corrupted Recall and MRR comparisons.</div>
+        <div class="summary-item"><strong>Recency SSL had one repeatable gain</strong>On RetailRocket, Recall@20 improved by +0.196 pp on clean data and +0.203 pp averaged across the nine fixed corruptions. Mean MRR did not improve.</div>
+        <div class="summary-item"><strong>No general SSL advantage</strong>Diginetica did not improve, and recency-aware deletion did not consistently outperform budget-matched uniform deletion across datasets and metrics.</div>
+      </div><p class="summary-note">The comparison figure shows all six models with variability. Complete Recall@20 and MRR@20 tables are available in the project repository.</p></section>
+      <section class="card insights"><h2 class="section-title">Findings &amp; Limitations</h2><ul class="bullets"><li><strong>Substitution is the main threat:</strong> It caused much larger losses than deletion on both datasets.</li><li><strong>Masking recovered much of the Diginetica SSL deficit</strong>, but masked variants remained near or below plain SR-GNN.</li><li><strong>SR-GNN-DA was competitive:</strong> Its RetailRocket Recall gain was slightly larger than the recency SSL gain.</li></ul><p class="limitations"><strong>Limitations:</strong> Synthetic corruptions do not establish real-world robustness. Five seeds provide descriptive evidence, but we did not run formal significance tests. The results do not establish a universal advantage over budget-matched uniform augmentation.</p><div class="conclusion">Recency-aware SSL produced a small, repeatable RetailRocket Recall gain, but no general accuracy, MRR, or robustness advantage. The observed effects are dataset- and metric-dependent.</div></section>
+    </div>
+  </div>
+  <footer class="footer"><p>University of Southern California · Department of Computer Science · CSCI-566 Final Project<br><a href="https://github.com/CSCI-566-SBR/Self-Supervised-Session-Graph-Recommendation-with-SR-GNN">github.com/CSCI-566-SBR/Self-Supervised-Session-Graph-Recommendation-with-SR-GNN</a></p><p class="refs">Wu et al. · SR-GNN · AAAI 2019<br>Kang and McAuley · SASRec · ICDM 2018 &nbsp; / &nbsp; Wu et al. · SGL · SIGIR 2021 &nbsp; / &nbsp; Xia et al. · DHCN · AAAI 2021</p></footer>
+</main>
+</body>
+</html>
