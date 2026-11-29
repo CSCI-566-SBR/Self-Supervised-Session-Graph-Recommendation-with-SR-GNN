@@ -6,7 +6,7 @@ These results do not establish a general MRR or robustness improvement. The five
 
 ## Five-seed results
 
-The repeated evaluation is complete for four models on Diginetica and RetailRocket, using seeds 2024–2028. All 40 model–dataset–seed combinations have clean results and evaluations on the nine corrupted conditions.
+The repeated evaluation is complete for six models on Diginetica and RetailRocket, using seeds 2024–2028. All 60 model–dataset–seed combinations have clean results and evaluations on the nine corrupted conditions.
 
 Within each dataset, training and test checksums match across the compared models and seeds. Each model's recorded settings are unchanged apart from seed and experiment identity.
 
@@ -17,6 +17,8 @@ Values below are mean ± sample standard deviation across the five seeds, multip
 | Model | Clean Recall@20 | Clean MRR@20 | Mean corrupted Recall@20 | Mean corrupted MRR@20 |
 |---|---:|---:|---:|---:|
 | SR-GNN | 49.575 ± 0.159 | 17.118 ± 0.037 | 46.379 ± 0.145 | 15.912 ± 0.042 |
+| SR-GNN-DA | 49.484 ± 0.186 | 17.044 ± 0.048 | 46.267 ± 0.174 | 15.837 ± 0.047 |
+| SASRec | 52.209 ± 0.056 | 17.931 ± 0.040 | 49.370 ± 0.054 | 16.964 ± 0.035 |
 | Unmasked Recency | 49.146 ± 0.083 | 16.795 ± 0.086 | 45.913 ± 0.066 | 15.546 ± 0.091 |
 | Masked Recency | 49.461 ± 0.166 | 17.098 ± 0.038 | 46.245 ± 0.137 | 15.865 ± 0.028 |
 | Masked Uniform | 49.524 ± 0.120 | 17.092 ± 0.013 | 46.300 ± 0.110 | 15.859 ± 0.017 |
@@ -29,11 +31,15 @@ Masking therefore consistently recovered much of the unmasked deficit. It did no
 
 The small clean-MRR advantage observed for Masked Recency at seed 2028 did not persist in the five-seed mean. The earlier Recall-retention advantage also disappeared: mean Recall degradation was 6.503%, versus 6.446% for SR-GNN.
 
+SR-GNN-DA was also below SR-GNN on Diginetica. Its paired mean differences were −0.090 pp clean Recall, −0.074 pp clean MRR, −0.113 pp mean corrupted Recall, and −0.075 pp mean corrupted MRR. SASRec was the strongest accuracy reference and exceeded SR-GNN on all four measures in every paired seed.
+
 ### RetailRocket
 
 | Model | Clean Recall@20 | Clean MRR@20 | Mean corrupted Recall@20 | Mean corrupted MRR@20 |
 |---|---:|---:|---:|---:|
 | SR-GNN | 56.115 ± 0.116 | 32.174 ± 0.035 | 53.862 ± 0.090 | 30.829 ± 0.047 |
+| SR-GNN-DA | 56.351 ± 0.133 | 32.177 ± 0.038 | 54.126 ± 0.115 | 30.864 ± 0.067 |
+| SASRec | 58.883 ± 0.121 | 33.705 ± 0.058 | 56.948 ± 0.126 | 32.513 ± 0.047 |
 | Unmasked Recency | 56.311 ± 0.179 | 32.172 ± 0.077 | 54.065 ± 0.206 | 30.824 ± 0.077 |
 | Masked Recency | 56.269 ± 0.158 | 32.174 ± 0.057 | 54.022 ± 0.163 | 30.839 ± 0.068 |
 | Masked Uniform | 56.266 ± 0.122 | 32.178 ± 0.053 | 54.012 ± 0.160 | 30.850 ± 0.062 |
@@ -46,6 +52,8 @@ The corresponding MRR gain did not persist. Unmasked Recency's mean clean MRR di
 
 Masked variants also remained near SR-GNN on MRR, with mixed paired outcomes. Masked Uniform had the highest mean corrupted MRR at 30.850, versus 30.829 for SR-GNN, but exceeded the baseline in only three of five seeds.
 
+SR-GNN-DA produced a slightly larger RetailRocket Recall gain than Unmasked Recency: +0.236 pp clean and +0.265 pp averaged over corruptions, versus +0.196 and +0.203 pp. Both SR-GNN-DA Recall gains occurred in all five paired seeds, while its MRR changes were small and mixed. SASRec again achieved the highest clean and corrupted Recall and MRR in every paired seed.
+
 ### Robustness and recency weighting
 
 Higher corrupted Recall does not automatically establish reduced sensitivity to noise. For Unmasked Recency on RetailRocket, mean relative Recall degradation improved in only two of five seeds, despite higher absolute mean corrupted Recall in every seed.
@@ -53,6 +61,8 @@ Higher corrupted Recall does not automatically establish reduced sensitivity to 
 Its five-seed mean Recall degradation was 3.989%, compared with 4.014% for SR-GNN. Mean relative MRR degradation was slightly worse: 4.193% versus 4.180%.
 
 On Diginetica, every SSL variant had worse mean relative MRR degradation than SR-GNN in every seed. The five-seed means were 7.436% for Unmasked Recency, 7.208% for Masked Recency, and 7.217% for Masked Uniform, versus 7.044% for SR-GNN.
+
+SASRec had lower mean relative Recall and MRR degradation than SR-GNN in every seed on both datasets. SR-GNN-DA did not improve Diginetica degradation. On RetailRocket its mean Recall and MRR degradation were 3.947% and 4.081%, compared with 4.014% and 4.180% for SR-GNN, but the per-seed directions were mixed for Recall.
 
 Masked Uniform and Masked Recency showed small, mixed differences on both datasets. These results do not establish a consistent advantage from recency weighting over uniform sampling.
 
@@ -62,9 +72,9 @@ Across five seeds, contrastive augmentation showed dataset-dependent effects. Un
 
 On RetailRocket, Unmasked Recency consistently improved clean and corrupted Recall@20, but provided no corresponding mean MRR improvement. Recency weighting and masking did not deliver a universal advantage.
 
-The positive finding is a small, repeatable RetailRocket Recall gain. The diagnostic finding is consistent Diginetica masking recovery. Neither supports a claim of general accuracy or robustness superiority over SR-GNN.
+The positive SSL finding is a small, repeatable RetailRocket Recall gain. The diagnostic finding is consistent Diginetica masking recovery. The simpler SR-GNN-DA baseline produced a slightly larger RetailRocket Recall gain, and SASRec remained substantially stronger overall. These results do not support a claim of general accuracy or robustness superiority from the SSL intervention.
 
-Five seeds provide stronger descriptive evidence than a single initialization. No formal significance or equivalence tests have been performed; SASRec and secondary ablations remain single-seed references.
+Five seeds provide stronger descriptive evidence than a single initialization. No formal significance or equivalence tests have been performed; secondary ablations outside the six models above remain single-seed references.
 
 
 ## Single-seed Diginetica evaluation context
@@ -281,7 +291,7 @@ The substitution-aware objective therefore did not consistently improve recommen
 
 ### Reference models and computational cost
 
-SASRec achieved the highest clean and average corrupted Recall, MRR, and NDCG among the evaluated models. This remains a single-seed reference comparison.
+At seed 2028, SASRec achieved the highest clean and average corrupted Recall, MRR, and NDCG among the evaluated models. The aligned five-seed results above confirm that this advantage is consistent across the repeated comparison.
 
 Passive deletion augmentation gave a small Recall increase over SR-GNN, but lower clean and average corrupted MRR and NDCG. It did not provide a consistent improvement.
 
@@ -319,22 +329,22 @@ The midterm roadmap explicitly includes five-seed evaluation. The purpose is to 
 
 ### Focusing the repeated comparisons
 
-The repeated study includes four variants on both datasets:
+The repeated study includes six models on both datasets:
 
 | Variant | Main comparison |
 |---|---|
 | Plain SR-GNN | Baseline performance and variability |
+| SR-GNN-DA | Whether supervised deletion augmentation improves clean or corrupted evaluation |
+| SASRec | Sequential-model accuracy and robustness reference |
 | Unmasked Recency 20% | Whether the dataset-dependent SSL effect persists |
 | Masked Recency 20% | Whether masking consistently changes that effect |
 | Masked Uniform 20% | Whether recency weighting helps under the same masking rule |
 
 All SSL variants here use nearest rounding. Seeds 2024–2027 provide four additional trainings per variant and dataset; existing comparable seed-2028 results supply the fifth measurement.
 
-This is 32 additional trainings: four variants × two datasets × four new seeds. Including the eight existing seed-2028 results gives 40 model–dataset–seed measurements. The completed repeated-seed outcomes are reported in the five-seed tables above.
+This is 48 additional trainings: six models × two datasets × four new seeds. Including the 12 existing seed-2028 results gives 60 model–dataset–seed measurements. The completed repeated-seed outcomes are reported in the five-seed tables above.
 
-SASRec, deletion augmentation, unmasked Uniform, and substitution remain single-seed reference or secondary comparisons. This limits compute while prioritizing the hypotheses about the SR-GNN extension and recency weighting.
-
-SASRec's observed Recall@20 lead is 2.67 pp on Diginetica and 2.85 pp on RetailRocket. Those larger single-seed gaps motivate lower replication priority; they do not establish that SASRec is insensitive to seed variation.
+Unmasked Uniform, substitution, and the other secondary SSL ablations remain single-seed comparisons. The repeated set covers the three baselines and the primary matched SSL comparisons while limiting additional compute.
 
 Substitution did not deliver a consistent accuracy or robustness benefit in the single-seed study. It is excluded from repeated evaluation for compute prioritization, not because a negative outcome has been proven across seeds.
 
@@ -346,7 +356,7 @@ Compute relative corruption degradation within each seed before averaging across
 
 Keep data splits, test corruptions, model settings, and checkpoint selection fixed. This measures variability from repeated training rather than differences introduced by changing the evaluation protocol.
 
-The final report can state: “We focus multi-seed evaluation on SR-GNN and its primary SSL variants, including matched masked Uniform and Recency comparisons. SASRec and secondary ablations remain seed-2028 reference results.”
+The final report can state: “We evaluate SR-GNN, SR-GNN-DA, SASRec, and the primary SSL variants over five matched seeds. Secondary SSL ablations remain seed-2028 reference results.”
 
 ## Limits of the interpretation
 
