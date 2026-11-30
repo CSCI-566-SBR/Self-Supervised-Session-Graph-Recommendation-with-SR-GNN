@@ -119,6 +119,23 @@ identical-pair-masked variant uses only examples whose two augmented graphs
 differ, removing excluded examples as both anchors and negative candidates.
 Recommendation loss continues to use the clean graph for every example.
 
+### Additional seed-2028 ablations
+
+The poster's main comparison focuses on the variants evaluated across five
+seeds. We also completed nine supporting single-seed experiments using seed
+2028:
+
+- unmasked uniform SSL on Diginetica at 10% and 20% deletion, with both
+  nearest and stochastic rounding;
+- masked recency-aware item substitution at 20% on Diginetica and
+  RetailRocket; and
+- unmasked recency-aware deletion on Diginetica at 10% with nearest and
+  stochastic rounding, plus 20% with stochastic rounding.
+
+These runs explored alternative augmentation choices, but they did not show a
+consistent accuracy or robustness advantage. Treat them as supporting
+ablations rather than evidence on the same level as the five-seed comparisons.
+
 At evaluation time, SSL view generation and InfoNCE are not needed. The trained
 SR-GNN encoder scores the clean or fixed-corruption test prefix in the ordinary
 next-item prediction path.
