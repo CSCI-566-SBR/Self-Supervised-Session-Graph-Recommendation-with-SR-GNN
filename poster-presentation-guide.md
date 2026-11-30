@@ -31,9 +31,10 @@ consistently outperform budget-matched uniform deletion.
    items, targets, corruptions, and metrics for every compared model.
 3. **Figure 1:** As corruption increases, Recall decreases. Substitution is
    consistently more damaging than deletion on both datasets.
-4. **SSL method:** We create two perturbed graph views, encode them with the
-   same SR-GNN, and combine recommendation loss with InfoNCE. Uniform and
-   recency-aware deletion receive the same deletion budget.
+4. **SSL method:** The clean prefix graph produces the recommendation loss. Two
+   augmented graphs pass through the same SR-GNN parameters and produce the
+   masked InfoNCE loss. Uniform and recency-aware deletion receive the same
+   deletion budget, and the two losses are optimized together.
 5. **Figure 2:** The SR-GNN interventions do not help Diginetica. They give
    small RetailRocket Recall gains, but MRR changes remain around zero. Recency
    does not consistently beat uniform sampling.
@@ -224,9 +225,14 @@ explained merely by one method deleting less information.
 
 ### Identical-pair masking
 
+The recommendation branch always uses the clean prefix graph. The SSL branch
+uses two independently augmented graphs encoded by the same SR-GNN parameters.
+
 For short sessions, rounding or repeated transitions can produce two graph
-views that are identical. The masked method removes unchanged pairs as InfoNCE
-anchors and negative candidates. Recommendation loss still uses every example.
+views that are identical. The masked InfoNCE loss uses only examples whose two
+augmented graphs differ, removing excluded examples as both anchors and
+negative candidates. Recommendation loss still uses the clean graph for every
+training example.
 
 Masking recovered much of the Diginetica SSL deficit, but it also changes the
 negative pool and effective SSL loss scale. Do not claim that the experiment

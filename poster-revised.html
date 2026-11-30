@@ -62,11 +62,24 @@
     .cross .bullets { gap: 16px; font-size: 1.08rem; }
     .right { gap: 36px; }
     .objective { font-size: 1.45rem; line-height: 1.4; text-align: center; font-weight: 600; color: #1b365d; }
-    .flowchart { display: grid; grid-template-columns: 1fr 38px 1fr 38px 1fr; gap: 10px; align-items: stretch; }
-    .node { background: #edf3f9; border: 2px solid #bfcddd; padding: 18px 10px; text-align: center; font-size: 1.06rem; line-height: 1.4; font-weight: 600; color: #1b365d; display: flex; justify-content: center; align-items: center; min-height: 110px; }
+    .ssl-flow { display: grid; grid-template-columns: 1.05fr 30px 1fr 30px 1.05fr 30px 1.4fr; grid-template-rows: 1fr 1fr; gap: 10px 4px; align-items: stretch; }
+    .node { background: #edf3f9; border: 2px solid #bfcddd; padding: 14px 8px; text-align: center; font-size: .94rem; line-height: 1.35; font-weight: 600; color: #1b365d; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90px; }
     .node.dark { background: #1b365d; color: white; border-color: #1b365d; }
     .arrow { align-self: center; text-align: center; color: #8ba0b8; font-size: 1.5rem; }
-    .turn { grid-column: 5; text-align: center; color: #8ba0b8; font-size: 1.3rem; line-height: 1; height: 22px; }
+    .prefix-node { grid-column: 1; grid-row: 1 / 3; }
+    .shared-node { grid-column: 5; grid-row: 1 / 3; }
+    .shared-node small { display: block; margin-top: 6px; font-size: .72rem; line-height: 1.2; font-weight: 500; }
+    .clean-arrow-1 { grid-column: 2; grid-row: 1; }
+    .clean-input { grid-column: 3; grid-row: 1; }
+    .clean-arrow-2 { grid-column: 4; grid-row: 1; }
+    .view-arrow-1 { grid-column: 2; grid-row: 2; }
+    .view-input { grid-column: 3; grid-row: 2; }
+    .view-arrow-2 { grid-column: 4; grid-row: 2; }
+    .rec-arrow { grid-column: 6; grid-row: 1; }
+    .rec-loss { grid-column: 7; grid-row: 1; }
+    .ssl-arrow { grid-column: 6; grid-row: 2; }
+    .ssl-loss { grid-column: 7; grid-row: 2; }
+    .loss-equation { text-align: center; font-size: 1.25rem; line-height: 1.35; font-weight: 600; color: #1b365d; }
     .formula { display: grid; grid-template-columns: 1.05fr 1.65fr; gap: 22px; align-items: center; background: #f1f5f9; border-left: 6px solid #1b365d; padding: 18px 22px; }
     .formula .equation { font-size: 1.15rem; line-height: 1.5; font-weight: 600; color: #1b365d; text-align: center; }
     .formula p + p { margin-top: 0; }
@@ -119,7 +132,7 @@
       <section class="card cross"><h2 class="section-title">SR-GNN Intervention Effects</h2><p class="deck">Percentage-point change from plain SR-GNN · 5 seeds (2024–2028)</p><figure class="figure curves"><img src="poster-revised-assets/intervention_effects.png" alt="Heatmaps of SR-GNN intervention effects on clean and corrupted Recall and MRR"><figcaption class="caption"><strong>Figure 2.</strong> Positive values improve on SR-GNN; negative values are worse. “Noisy” averages the nine fixed test conditions.</figcaption></figure><ul class="bullets"><li><strong>Diginetica did not improve:</strong> Every tested intervention remained at or below plain SR-GNN on the displayed metrics.</li><li><strong>RetailRocket Recall gains were small:</strong> SR-GNN-DA and SSL variants improved Recall, while MRR changes stayed near zero.</li><li><strong>No consistent recency advantage:</strong> Recency-aware deletion did not reliably outperform budget-matched uniform deletion.</li></ul></section>
     </div>
     <div class="column right">
-      <section class="card solution"><h2 class="section-title">Tested SSL Extension</h2><p class="objective">Recency-Aware Contrastive Learning<br>L<sub>total</sub> = L<sub>rec</sub> + λ L<sub>ssl</sub></p><div class="flowchart" role="img" aria-label="Clean session to two graph views to shared SR-GNN encoder and contrastive loss"><div class="node">Clean session<br>prefix</div><div class="arrow">→</div><div class="node">Two graph<br>views</div><div class="arrow">→</div><div class="node">Shared SR-GNN<br>encoder</div><div class="turn">↓</div><div class="node dark">Recommendation<br>+ InfoNCE loss</div><div class="arrow">←</div><div class="node">Identical-pair<br>masking</div><div class="arrow">←</div><div class="node">View<br>representations</div></div><div class="formula"><p class="equation">w<sub>i</sub> = ((M − i) / (M − 1))<sup>γ</sup></p><p class="body">For a prefix with <strong>M transitions</strong>, eligible positions i = 1,…,M − 1 use recency weights with <strong>γ = 2</strong>. Both methods use the <strong>same 20% deletion budget</strong> and protect the transition entering the final observed item. λ = 0.01; InfoNCE temperature τ = 0.2.</p></div><p class="body"><strong>Identical-pair masking:</strong> Unchanged pairs are removed as InfoNCE anchors and negative candidates. Recommendation loss still uses every training example.</p></section>
+      <section class="card solution"><h2 class="section-title">Tested SSL Extension</h2><p class="objective">Recency-Aware Contrastive Learning</p><div class="ssl-flow" role="img" aria-label="Clean session prefix branches into a clean recommendation path and a two-view contrastive path that share the SR-GNN encoder"><div class="node prefix-node">Clean session<br>prefix</div><div class="arrow clean-arrow-1">→</div><div class="node clean-input">Clean graph</div><div class="arrow clean-arrow-2">→</div><div class="arrow view-arrow-1">→</div><div class="node view-input">Two augmented<br>graphs</div><div class="arrow view-arrow-2">→</div><div class="node shared-node">Shared SR-GNN<br>encoder<br><small>same parameters</small></div><div class="arrow rec-arrow">→</div><div class="node dark rec-loss">Recommendation<br>loss</div><div class="arrow ssl-arrow">→</div><div class="node dark ssl-loss">Identical-pair masking<br>↓<br>InfoNCE loss</div></div><p class="loss-equation">L<sub>total</sub> = L<sub>rec</sub> + λ L<sub>ssl</sub></p><div class="formula"><p class="equation">w<sub>i</sub> = ((M − i) / (M − 1))<sup>γ</sup></p><p class="body">For a prefix with <strong>M transitions</strong>, eligible positions i = 1,…,M − 1 use recency weights with <strong>γ = 2</strong>. Both methods use the <strong>same 20% deletion budget</strong> and protect the transition entering the final observed item. λ = 0.01; InfoNCE temperature τ = 0.2.</p></div><p class="body"><strong>Identical-pair masking:</strong> InfoNCE uses only examples whose two augmented graphs differ. Recommendation loss uses the clean graph for every training example.</p></section>
       <section class="card benchmark"><h2 class="section-title">Five-Seed Summary</h2><p class="deck">Paired experiments using seeds 2024–2028</p><div class="summary-grid">
         <div class="summary-item"><strong>SASRec was strongest overall</strong>Compared with SR-GNN, clean Recall@20 was +2.63 pp on Diginetica and +2.77 pp on RetailRocket. SASRec also led the corrupted Recall and MRR comparisons.</div>
         <div class="summary-item"><strong>Recency SSL had one repeatable gain</strong>On RetailRocket, Recall@20 improved by +0.196 pp on clean data and +0.203 pp averaged across the nine fixed corruptions. Mean MRR did not improve.</div>
