@@ -64,6 +64,65 @@ test of our SR-GNN-based intervention.
 - The nine noisy conditions are deletion, substitution, and mixed corruption,
   each at 5%, 10%, and 20%.
 
+### Models at a glance
+
+All models receive the same observed session prefix and predict the same
+held-out next item. Their main difference is how they represent the prefix or
+how they are trained.
+
+#### SR-GNN
+
+SR-GNN converts the session sequence into a directed graph. Items are graph
+nodes, and consecutive clicks create directed transitions. A gated graph neural
+network passes information between connected items. The final session
+representation combines the last observed item, which represents current
+intent, with an attention-weighted summary of the whole session.
+
+SR-GNN is our main baseline and the backbone used by the augmentation and SSL
+variants.
+
+#### SASRec
+
+SASRec keeps the session as an ordered sequence instead of converting it into a
+graph. It uses causal self-attention to learn which earlier clicks matter for
+predicting the next item. “Causal” means that a position cannot use future
+items. SASRec is a separate reference architecture rather than an SR-GNN
+intervention.
+
+#### SR-GNN-DA
+
+SR-GNN-DA is the ordinary SR-GNN trained with deletion-augmented prefixes. It
+uses the standard recommendation loss and does not use InfoNCE. This control
+tests whether ordinary data augmentation can provide a benefit without
+contrastive learning.
+
+#### Uniform SSL
+
+Uniform SSL retains the SR-GNN recommendation branch and adds two augmented
+graph views for InfoNCE. Eligible transition occurrences receive equal deletion
+weights. It is the fair SSL comparison for determining whether recency weighting
+adds anything beyond contrastive training with random deletion.
+
+#### Recency-aware SSL
+
+Recency-aware SSL uses the same SR-GNN encoder and combined objective as Uniform
+SSL. The difference is which transitions are more likely to be removed: older
+transitions receive greater sampling weight, while the transition entering the
+final observed item is protected. Uniform and recency-aware variants use the
+same deletion budget.
+
+#### Masked and unmasked SSL variants
+
+“Masked” and “unmasked” describe the InfoNCE calculation, not different encoder
+architectures. Unmasked SSL includes every training example in InfoNCE. The
+identical-pair-masked variant uses only examples whose two augmented graphs
+differ, removing excluded examples as both anchors and negative candidates.
+Recommendation loss continues to use the clean graph for every example.
+
+At evaluation time, SSL view generation and InfoNCE are not needed. The trained
+SR-GNN encoder scores the clean or fixed-corruption test prefix in the ordinary
+next-item prediction path.
+
 ### Evaluation metrics
 
 The first poster column summarizes these definitions in the Evaluation Protocol
