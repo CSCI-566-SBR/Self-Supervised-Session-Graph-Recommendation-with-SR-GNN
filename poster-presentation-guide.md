@@ -135,6 +135,8 @@ reported separately as a reference model.
 
 ### How to read the chart
 
+- The four displayed interventions are SR-GNN-DA, unmasked Recency SSL,
+  Masked Recency, and Masked Uniform.
 - Each cell is a percentage-point change from plain SR-GNN.
 - Positive/green values mean better than SR-GNN.
 - Negative/orange values mean worse than SR-GNN.
