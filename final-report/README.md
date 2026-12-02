@@ -7,13 +7,13 @@ The checked layout has **10 main-text pages**, followed by references, **one con
 ## Edit the report
 
 - `sections/`: abstract, introduction, related work, data/perturbations, models/method, experiments, primary results, supporting ablations, discussion, conclusion.
-- `contributions.tex`: six-row contribution table. All contributions are intentionally blank for the team to complete. The repository identifies Alekhya Nadimpalli, Bhaskar Mahajan, Rylan Nathan Lewis, Shwetha Sadanand, and Yash Jain. Replace the sixth-member placeholder (defined in `main.tex`) and its email; no sixth identity or group agreement has been invented.
+- `contributions.tex`: five-row contribution table. All contributions are intentionally blank for the team to complete. The repository identifies Alekhya Nadimpalli, Bhaskar Mahajan, Rylan Nathan Lewis, Shwetha Sadanand, and Yash Jain. The author list contains these five members; group agreement remains for the team to complete.
 - `appendices.tex`: all 69 canonical runs, secondary metrics, condition-level backbone results, prefix-length evaluation, ablations, diagnostics, timing, historical checks, and provenance.
 - `tables/`: editable LaTeX tables generated from audited numerical exports.
 - `references.bib`: cited research papers; `acl.sty` and `acl_natbib.bst` are bundled from the midterm.
 - `figures/`: publication figures; PNGs compile directly and corresponding SVGs remain editable.
 
-Before submission, fill the sixth name/email, complete contributions, obtain all members' agreement, and check the agreement box/date. Recompile after edits because pagination can change. Nothing is committed or pushed by report generation.
+Before submission, complete contributions, obtain all members' agreement, and check the agreement box/date. Recompile after edits because pagination can change. Nothing is committed or pushed by report generation.
 
 ## Coverage and interpretation
 
