@@ -1,0 +1,26 @@
+\section{Supporting Ablations}\label{sec:ablations}
+The nine additional experiments are included in Table~\ref{tab:supporting}, not treated as absent because they were omitted from a poster chart. They are all seed-2028 supporting observations. Their clean/noisy populations match the corresponding primary references, but they do not supply repeated-seed uncertainty estimates. Appendix~\ref{app:supporting} provides NDCG, degradation, diagnostics, and the complete settings.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{6pt}
+\input{tables/supporting-results}
+\caption{All nine additional seed-2028 runs. U denotes unmasked; M denotes masked. N/S denote nearest/stochastic rounding. Scores are individual runs, not means over seeds; noisy columns average nine fixed conditions.}\label{tab:supporting}
+\end{table*}
+
+\subsection{Unmasked uniform deletion and additional recency settings}
+Diginetica Unmasked Uniform was tested at 10\% and 20\%, each with nearest and stochastic rounding: four additional runs. The additional Unmasked Recency runs are 10\%-nearest, 10\%-stochastic, and 20\%-stochastic. Recency 20\%-nearest is already part of the primary comparison and is not counted again.
+
+Across these eight uniform/recency budget/rounding settings including that reference, clean MRR@20 ranges from approximately 16.765 to 16.835, below plain SR-GNN's seed-2028 value of 17.100. Mean-corrupted MRR also remains below the backbone. Changing the budget or rounding rule did not resolve the observed unmasked deficit. Uniform/recency differences are small and metric-dependent rather than a consistent ranking in favor of recency. Because these seven additional deletion runs each use one training seed, they cannot establish the reliability of their fine-grained ordering.
+
+\subsection{Rounding and view-diversity diagnostics}
+At seed 2028, Diginetica nearest rounding leaves 81.42\% of prefixes without deletions at a 10\% budget and 58.15\% at 20\%. For Recency 20\%-nearest, realized deletion is about 18.51\% and only 25.36\% of view pairs differ in the first training epoch. Zero deletion, identical paired views, and realized edit fraction are different quantities: matching draws or repeated edges can produce identical binary inputs even after nonzero edits.
+
+Stochastic rounding changes edit realization, particularly at 10\%, but protection of very short prefixes prevents an unconditional nominal-rate guarantee. It also does not necessarily produce more distinct pairs in every setting. The diagnostic rates characterize the specified first epoch/configuration, not all sessions or a proven representation-collapse mechanism. Masking's recovery must still be interpreted alongside its negative-pool and loss-scaling changes.
+
+\subsection{Masked recency substitution}
+The two substitution runs use 20\%-nearest masked augmentation, once per dataset. Diginetica clean Recall/MRR are 49.370/17.085, and mean-corrupted Recall/MRR are 46.146/15.830; these remain below the matched SR-GNN reference. RetailRocket clean Recall is 56.236 versus 56.231 for SR-GNN and mean-corrupted Recall is 54.005 versus 53.958, but MRR/NDCG do not consistently improve.
+
+Exposure to random-vocabulary substitutions in the auxiliary objective therefore does not establish a general substitution-resilience advantage. There is no unmasked-substitution control or five-seed substitution replication; these runs cannot be counted as an additional independent demonstration of masking's benefit. The proposal's optional semantic-substitution goal was not implemented by these random-ID replacements.
+
+\paragraph{Broader-study conclusion.}
+Single-seed ablations tested unmasked uniform deletion, alternative budgets and rounding rules, and recency-aware item substitution. They did not establish a consistent accuracy or robustness advantage. Their negative/mixed outcomes support retaining the complete study rather than reporting only the primary configuration's favorable RetailRocket Recall result.

@@ -1,0 +1,62 @@
+\section{Models and SSL Extension}\label{sec:method}
+\subsection{SR-GNN and SASRec references}
+SR-GNN creates one node per unique prefix item and a directed edge for every observed adjacent transition. Repeated directed edges collapse to binary adjacency. Separately normalized incoming/outgoing matrices determine message propagation; aliases preserve the mapping from sequence positions to graph nodes. Item embeddings have dimension 100 and the reported configuration uses one gated propagation step.
+
+The final observed position provides local preference $\mathbf{s}_{l}$, while a learned readout aggregates the observed position representations $\mathbf{h}_{k}$:
+\begin{align}
+\alpha_k &= \mathbf{q}^{\top}\sigma(\mathbf{W}_1\mathbf{s}_{l}+\mathbf{W}_2\mathbf{h}_{k}+\mathbf{b}),\\
+\mathbf{s}_{g} &= \textstyle\sum_k\alpha_k\mathbf{h}_{k},\qquad
+\mathbf{s}=\mathbf{W}_3[\mathbf{s}_{g}\Vert\mathbf{s}_{l}]+\mathbf{b}_3.
+\end{align}
+The inspected readout has no explicit softmax over positions. Candidate scores are $z_j=\mathbf{s}^{\top}\mathbf{e}_j$, using the same item table for input and output embeddings and excluding the padding row. Recommendation loss is full-catalog cross-entropy,
+\begin{equation}
+\mathcal{L}_{\mathrm{rec}}=-\log\frac{\exp z_y}{\sum_{j\in V}\exp z_j}.
+\end{equation}
+
+The adapted SASRec uses scaled item embeddings, learned positional embeddings, two pre-normalized attention/feed-forward blocks, one attention head, dropout 0.2, and maximum prefix length 50. Longer prefixes retain their most recent 50 clicks. Causal and padding masks prevent future/padded positions from contributing as ordinary context. The final position scores the same catalog under the same recommendation loss and ranking implementation as SR-GNN.
+
+\subsection{Deletion-augmented supervised control}
+SR-GNN-DA selects 50\% of training examples with seed 2026 and requests deletion of 10\% of pooled clicks within that subset, approximately 5\% overall. It trains ordinary SR-GNN on the fixed modified prefixes, with no InfoNCE objective. Targets and validation/test artifacts are unchanged. DA is a useful simpler control, but not a perfectly budget-matched objective-only ablation: its offline click deletion differs from online graph-edge deletion in representation, strength, and resampling.
+
+\subsection{Clean recommendation and two-view SSL}
+A clean prefix graph $G$ and two independently selected augmented views $G^{(1)},G^{(2)}$ share one encoder $f_\theta$. The recommendation branch always uses the \emph{clean} graph for every training example. Augmented embeddings provide only the auxiliary contrastive term:
+\begin{equation}\label{eq:joint}
+\mathcal{L}=\mathcal{L}_{\mathrm{rec}}(f_\theta(G),y)+\lambda\mathcal{L}_{\mathrm{ssl}}.
+\end{equation}
+Both terms update the same parameters. There is no extra projection head or independently learned second encoder. The implementation can concatenate the clean and two-view batches into one encoder call, then separates their outputs before calculating losses; this does not make recommendation depend on augmented logits.
+
+For a batch of $B$ examples, normalize view embeddings to unit length and define similarities $u_{ij}=\cos(\mathbf{z}^{(1)}_i,\mathbf{z}^{(2)}_j)/\tau$. InfoNCE identifies the matching second-view index:
+\begin{equation}\label{eq:infonce}
+\mathcal{I}_B=-\frac{1}{B}\sum_{i=1}^{B}\log\frac{\exp u_{ii}}{\sum_{j=1}^{B}\exp u_{ij}}.
+\end{equation}
+Matching examples are positives; other examples' second views are negatives. This is one-way first-to-second-view cross-entropy with gradients to both views, not an explicitly averaged bidirectional loss. The reported SSL settings are $\lambda=0.01$ and $\tau=0.2$. Inference uses the ordinary SR-GNN recommendation path without generating augmented views.
+
+\subsection{Budget-matched uniform and recency deletion}
+For an $L$-click prefix, let $M=L-1$ count original transition \emph{occurrences}. Prefixes with at most two clicks are unchanged. Both deletion policies protect the transition entering the final observed item and use the same count,
+\begin{equation}\label{eq:budget}
+k=\min\{\operatorname{round}(bM),M-1\},
+\end{equation}
+where $b$ is the requested budget. Uniform sampling chooses eligible occurrences without replacement with equal weights. Recency sampling uses
+\begin{equation}\label{eq:recency}
+w_i=\left(\frac{M-i}{M-1}\right)^\gamma,
+\quad i=1,\ldots,M-1,\quad \gamma=2.
+\end{equation}
+These are relative selection weights, not independent per-edge deletion probabilities. Older means earlier in the prefix, not greater elapsed wall-clock time. For $M=5$, $b=0.2$ gives one deletion, weights $1,0.5625,0.25,0.0625$ on four eligible positions, and a protected final transition.
+
+Graph-edge deletion preserves the item sequence, nodes, and aliases for readout. It removes selected transition occurrences without inventing shortcut edges. By contrast, offline click deletion can shorten a prefix and make formerly separated retained clicks consecutive. Repeated occurrences may preserve a binary edge despite an edit, which is one reason requested changes and actual view diversity differ.
+
+Supporting experiments replace nearest rounding with stochastic rounding: use $\lfloor bM\rfloor$ plus a Bernoulli draw for the fractional remainder, then apply protection constraints. One count draw is shared by both views and kept separate from position-selection randomness. Short-prefix constraints can still make the realized global rate lower than the nominal budget. The primary repeated study uses nearest rounding throughout.
+
+\subsection{Identical-pair masking}
+Unmasked SSL uses every paired example even when its two graph inputs are identical. Masked SSL retains only examples whose two actual views differ; it filters both anchor rows and negative-candidate columns. With $K$ eligible pairs out of $B$,
+\begin{equation}\label{eq:mask}
+\mathcal{L}_{\mathrm{ssl}}=
+\begin{cases}
+(K/B)\mathcal{I}_{K},&K\geq2,\\
+0,&K<2.
+\end{cases}
+\end{equation}
+The zero is differentiable. Recommendation still uses all $B$ clean examples. This check compares the two views \emph{against each other}, not against clean inputs and not against every other original prefix. It does not remove all semantic false negatives. Masking changes example eligibility, negative composition, and effective loss scale together, limiting a unique mechanistic interpretation of any recovery.
+
+\subsection{Recency-aware item substitution}
+The additional substitution variant samples earlier click positions with recency weights, protects the final observed click, and replaces identities using random training-vocabulary items excluding the replaced ID and target. It uses the same protected/rounded count mechanism, rebuilding nodes, aliases, and adjacency separately for each view. This is not semantic substitution based on product metadata. Only masked 20\%-nearest substitution was completed, once per dataset at seed 2028; there is no unmasked-substitution counterpart.

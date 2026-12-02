@@ -1,0 +1,20 @@
+\section{Introduction}\label{sec:intro}
+Session-based recommendation predicts the next interaction from an ongoing browsing episode without requiring a persistent user profile. An online store may observe only a few item views before recommending the next product. Such histories provide limited evidence of intent, and missing or exploratory clicks can change the evidence available to the recommender. Unlike a model that learns a separate long-term representation for each known user, a session model must form a useful representation from the observed prefix itself.
+
+SR-GNN represents each session prefix as a directed graph and combines gated message passing with an attention-based session readout \citep{wu2019session}. SASRec instead processes the ordered interactions using causal self-attention \citep{kang2018self}. These different inductive biases motivate a controlled comparison, but neither architecture should be assumed to be inherently immune to input noise. We therefore first establish a common processed-data and evaluation interface, then measure performance as the observed prefixes are corrupted while the prediction targets remain fixed.
+
+The second part of the project investigates a lightweight SR-GNN extension inspired by graph self-supervision. Two perturbed graph views share the same encoder and provide an auxiliary contrastive objective alongside recommendation. The intuition is that representations which agree across reasonable perturbations may rely less on individual fragile transitions. We compare uniform deletion with a recency-aware policy that favors perturbing earlier transitions while protecting the final observed transition. Equal deletion budgets are important: otherwise an apparent benefit could follow simply from preserving more information, rather than selecting better transitions to remove.
+
+Self-supervised session recommendation already exists \citep{xia2021self}, and the proposed regularizer need not improve an established supervised baseline. Short sessions may produce unchanged graph views after rounding; repeated transitions can remain present after an occurrence is deleted; and contrastive discrimination can conflict with ranking quality. We treat these as empirical issues rather than assume that an additional objective must help. Identical-pair masking is evaluated as a diagnostic intervention, with its changes to the negative pool and effective loss strength made explicit.
+
+\paragraph{Research questions.}
+\begin{itemize}
+\item \textbf{RQ1:} How does SR-GNN compare with a session-adapted SASRec under the same task, candidate catalog, temporal splits, and ranking metrics?
+\item \textbf{RQ2:} How do deletion, substitution, and mixed corruptions affect recommendation as their severity increases?
+\item \textbf{RQ3:} Does contrastive graph augmentation improve SR-GNN, does identical-pair masking change its effect, and does recency weighting outperform budget-matched uniform sampling?
+\end{itemize}
+
+\paragraph{Contributions and evidence scope.}
+We provide a frozen, validated data/perturbation interface; a shared-encoder SSL implementation with protected and budget-matched graph views; a six-model comparison across two datasets and five seeds; and a broader supporting ablation study. The final evidence contains \textbf{69 canonical completed runs}: 60 primary model--dataset--seed combinations and nine additional seed-2028 runs. Every canonical run has clean evaluation and all nine corrupted evaluations. Historical CPU/GPU verification records are documented separately rather than counted as independent replications.
+
+The principal outcome is mixed. SASRec is strongest overall. Unmasked Recency gives a small, repeatable RetailRocket Recall gain but not a general MRR or robustness improvement; masking recovers much of a Diginetica deficit; and recency does not consistently outperform uniform sampling. Reporting those limits, alongside competitive simpler controls and unsuccessful settings, is central to the study.

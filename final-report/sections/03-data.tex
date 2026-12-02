@@ -1,0 +1,29 @@
+\section{Task, Data, and Perturbations}\label{sec:data}
+\subsection{Prediction task and clean preprocessing}
+Let $S=[s_1,\ldots,s_L]$ be an observed prefix and $y$ its separate next-item target. The model returns scores over the training-defined item catalog $V$. Prefix expansion of a complete session $[a,b,c,d]$ produces $[a]\!\to b$, $[a,b]\!\to c$, and $[a,b,c]\!\to d$. Session assignment precedes expansion, so related prefixes from one session are not randomly distributed across splits. A past occurrence of the target identity is valid history; only the future target event is withheld.
+
+Diginetica supplies session IDs in \texttt{train-item-views.csv}; its timestamps use event dates plus timeframe offsets where available. RetailRocket uses \texttt{events.csv}, retaining only view events and starting a new visitor session after more than 30 minutes of inactivity. Visitor IDs are used for sessionization, not learned as persistent user features. Product text, images, and semantic metadata are not model inputs.
+
+We iteratively remove sessions shorter than two clicks and items with fewer than five occurrences until the retained corpus stabilizes. Complete sessions are then split by final timestamp: Diginetica uses seven-day validation and test windows, and RetailRocket uses fourteen-day windows. A training-only vocabulary maps items to $1,\ldots,|V|$; zero is padding. Unknown validation/test events are removed, followed by sessions that become too short. The resulting examples describe a closed known catalog, not new-item cold start. One-click prefixes remain valid after expansion even though complete retained sessions contain at least two clicks.
+
+\begin{table}[t]
+\centering\small
+\input{tables/data-summary}
+\caption{Processed catalog and prefix/target example counts. Counts are not raw session counts.}\label{tab:data}
+\end{table}
+
+\subsection{Frozen artifacts and reproducibility}
+Every model-ready condition follows a five-file contract: \texttt{train.txt}, \texttt{validation.txt}, \texttt{test.txt}, \texttt{item\_mapping.pkl}, and \texttt{preprocessing\_summary.json}. Split files are trusted binary pickles despite their extensions. A common loader checks structure, ID ranges, mapping consistency, and reported catalog size. Summaries and logs record filtering, time cutoffs, unknown-item handling, counts, and source fingerprints.
+
+Version-pinned private Hugging Face repositories distribute frozen clean/noisy artifacts. SHA-256 hashes allow training and evaluation records to identify their input bytes. They establish identity, not methodological correctness by themselves. Corrupted evaluation directories reuse clean training, validation, and mapping files; only test prefixes change. The deletion-augmented training control intentionally has a different training checksum but shares validation, test, and mapping identities. Exact artifact revisions and provenance are provided in Appendix~\ref{app:provenance} and the machine-readable supplement.
+
+There are two qualifications to temporal isolation. Frequency filtering runs before the split and uses corpus-wide counts, including future windows. Also, session-end assignment retains a boundary-spanning session as one unit. Thus training-only vocabulary and held-out labels do not imply a fully causal, event-by-event production replay.
+
+\subsection{Fixed test corruption}
+We construct nine conditions from the clean test examples: deletion, substitution, and mixed noise, each at requested ratios $p\in\{0.05,0.10,0.20\}$, with seed 2026. The artifact generator allocates a \emph{pooled click budget} across prefixes; it is not independent Bernoulli corruption of every click or an exact fraction within every example.
+
+Deletion removes selected observed clicks. Substitution replaces selected clicks with uniformly sampled in-vocabulary IDs, excluding the original and held-out target IDs. Mixed corruption randomly selects deletion or substitution and converts a deletion to substitution when necessary to preserve minimum length. Realized operation proportions therefore need not be exactly 50/50. Eligible capacity and safeguards can also affect the realized budget.
+
+Targets, example order, and test population size remain fixed. Length-one prefixes are unchanged; prefixes initially of length at least two are never shortened below two. Pure deletion consequently cannot modify a length-two prefix, whereas substitution can. This asymmetry is part of the evaluated protocol and limits universal interpretations of the measured damage ratio. Unlike the primary SSL augmentation, test corruption does not universally protect the final observed click.
+
+Excluding the target from synthetic replacements prevents accidentally inserting the answer into the input. This is a label-informed corruption-generation constraint, not a label feature given to the encoder. Every model sees the same fixed conditions, allowing differences in scores to be attributed to the compared training/model configurations rather than different random test corruptions.

@@ -1,0 +1,635 @@
+{
+  "source_ref": "6da0dc81166ecd145df55c0e3c91dc3b1f0fad3b",
+  "canonical_runs": 69,
+  "primary_runs": 60,
+  "supporting_runs": 9,
+  "evaluation_rows": 690,
+  "historical_records": [
+    {
+      "file": "experiments/srgnn_diginetica_global_recursive_seed2028/results_cpu.json",
+      "device": "cpu",
+      "seed": 2028,
+      "clean_recall@20": 49.54726788167718,
+      "clean_mrr@20": 17.112333798239103,
+      "runtime_seconds": 1931.9914923750039,
+      "git_commit": "0a5f9a3d545df77b0342fbac3b1f5cef00c5b2de",
+      "note": "Historical verification; not an independent seed in the repeated comparison."
+    },
+    {
+      "file": "experiments/srgnn_diginetica_global_recursive_seed2028/results_gpu.json",
+      "device": "cuda",
+      "seed": 2028,
+      "clean_recall@20": 49.505884689874364,
+      "clean_mrr@20": 17.100427747238005,
+      "runtime_seconds": 449.7638416229747,
+      "git_commit": "48e16b7ef7ddf68ca427181c015bca77d704d2c8",
+      "note": "Historical verification; not an independent seed in the repeated comparison."
+    }
+  ],
+  "shared_evaluation_hashes": {
+    "diginetica/clean": "0a655a6d400dd512b367e0e5e31a90f4e8bc05b808bcada7ff0f8282baa5fb8d",
+    "diginetica/deletion_0.05": "24e6a77164a3386e0e28d8337a6b11e8e560c5c43ec970b12e4874e4c7eca23f",
+    "diginetica/deletion_0.10": "8f52fbee90869c8170e4fed9e97b96307cbd010352de01dc59e03366a3c14ed8",
+    "diginetica/deletion_0.20": "1bf97714cd7f09d623bdfe20c1a29c58eb7df5d303e179ee465ee3c0a1568c32",
+    "diginetica/mixed_0.05": "0c1c100d363a9a894f303026565c679a293ae32666312688f6d71e9b9385bba6",
+    "diginetica/mixed_0.10": "9e0835137c9c0e937d522c45b157360d2bb2d7ca2d7c1bbaece7dda3e8c8bf20",
+    "diginetica/mixed_0.20": "5adc3fc6be751d6f0548cd495aa50cd1cd26b33264238e11ab82d823184a864e",
+    "diginetica/substitution_0.05": "dcb34c84f3f900d941e03470249f60aaadba1af9978f18d84884341d3c296399",
+    "diginetica/substitution_0.10": "e7e2c4048ee70a79b8bdf7d4d0c602eacfe262548c900224d85f68651189e081",
+    "diginetica/substitution_0.20": "23a2a95141f8d2fccbff849455a461237a9160db16c3cc76f9842a5f1baff675",
+    "retailrocket/clean": "4f3152210c9e9f6e46f7a8ea3c37e73f77b43129b6d65285a256c54e9fe084f2",
+    "retailrocket/deletion_0.05": "7def6eb0f3910215ad28d837201620421215872fe92c1efe35e6cbea2752a435",
+    "retailrocket/deletion_0.10": "2e6666f7b801b2abf754777804603e3cd7b7578786da105211f14012871f2289",
+    "retailrocket/deletion_0.20": "45434c4a64f8377b15c053fd272d69b1623ec75483fda71fcc29ac690b80d5f3",
+    "retailrocket/mixed_0.05": "1b1d453c767814c85a00108e0c952207acd4ae30b364bd7279caca601fa148af",
+    "retailrocket/mixed_0.10": "18b0a55bbede121ddc265b7b3d7af962e5541af9c6264f2c59a8ee5efa8cab89",
+    "retailrocket/mixed_0.20": "8235faf3a32d5828e3b408dee47e4672a11f5ca1ed03ee695d04eb025a5f4599",
+    "retailrocket/substitution_0.05": "f91e1774206a9e929c9f310652bc20b0cfbc9a94aebb692d26cc7544dd8ab8d0",
+    "retailrocket/substitution_0.10": "c4c3d4165dfcca1d5dcfae6d87684107016f3ad7aa4cf6e12f70b5b00862e172",
+    "retailrocket/substitution_0.20": "fa570949e57d571823dfce138630d13a750c6782ddac8da3200e016e479a6c6f"
+  },
+  "result_clean_roundoff_differences": [],
+  "record_files": [
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2024/results.json",
+      "sha256": "d2fff3522d13696c4867a2dc38049a0bdd655c8c54ca2f6f3cff47544a7f4ca5"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2024/robustness_results.json",
+      "sha256": "335cc0eb9110b7909eb7be14e69c19bae4a24db2f668a364fc23c6da741a35f4"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2025/results.json",
+      "sha256": "92b5d00fad334172b9704e78ac2c1f07ac0fa46f336b4ea10f9f59143db6085b"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2025/robustness_results.json",
+      "sha256": "1635cd22f349d8b4ecc68bba37d79ba7e450f35a8874f2ca9a32f9ce7188e215"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2026/results.json",
+      "sha256": "86915bf451d0982bb8b03b013519e67358cb99b9feb4eb7cebf630eac7e68232"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2026/robustness_results.json",
+      "sha256": "e4ff3639e6bbd112311ecdacf17a8ca3b6218c983c30165a20f2695e154232aa"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2027/results.json",
+      "sha256": "3817dd17201fcbba87d9342ae0039a10418be44e18167c1f937369cc4af258d5"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2027/robustness_results.json",
+      "sha256": "2ab9626d8141ffb642582ed10c092c45885b5faf7c3df3314601cf524651b4b2"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2028/results.json",
+      "sha256": "ba58550814816f84187b7b8cf516cca78e5ba0149bca194d2ebbfcb035908717"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2028/robustness_results.json",
+      "sha256": "e3c1ee822ffb288c2555c677030fdb6596b1e436809ce718d3202610a208cb1c"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2024/results.json",
+      "sha256": "1cac3543f2dace35f9f40dfd057e512a028aa7f51309ff64224a8a410545ede0"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2024/robustness_results.json",
+      "sha256": "9b1ae84d16c4056d10d14969bb75f2328d9a151bfa952f027d576a45665bd2c4"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2025/results.json",
+      "sha256": "1648139ab1793545e3ad88bdab9789002eb8df6e03d6d4ef63f31800842dc2d0"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2025/robustness_results.json",
+      "sha256": "b47d720d623de3a1998e95a3fd79225a1c3d8c0a584c9376871ac0bd0be34804"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2026/results.json",
+      "sha256": "f8be5996c1b831d47aedcecec5571706ea906a99d59141e99a088606382a30c5"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2026/robustness_results.json",
+      "sha256": "a96cbb26cb64e90780cde4b9680964696603a7421088575921206343dcb7c9be"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2027/results.json",
+      "sha256": "fdff8995762e61fba50e0d27ca840535be9a064e3e7d68e2c40f5e3f95c25318"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2027/robustness_results.json",
+      "sha256": "2d24220986d2ff3041ae8c38f2f03710ff8157290e2df25b39e9daad5e9309ad"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2028/results.json",
+      "sha256": "ec4cb22309909277a929dac68af9ebf194ed4a3c74169f0e3dad3875068241bd"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2028/robustness_results.json",
+      "sha256": "0b00e612c40be2f07c692f58fcc0bf721e6630e23933845b5353734cafd0f61b"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2024/results.json",
+      "sha256": "62b53cf47e23e4fe0990d63957905dce89d1d1ab81767f37da41da194ce81bfa"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2024/robustness_results.json",
+      "sha256": "42ce1ded954600beaaf6641b7e80dabe6d85af318387a63763c13b31c220be05"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2025/results.json",
+      "sha256": "8948e8287786afaeb38675d980ccc7b6de80bbf617afeeb6decb9ec1706cab39"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2025/robustness_results.json",
+      "sha256": "974194c2242e8411cf15c01de80026a752eccf5e5c35f815b36699910c0cf352"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2026/results.json",
+      "sha256": "de5b82f3a287e0708f9983078c9361955d4d2f304e81faab046b3e5fe2699a09"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2026/robustness_results.json",
+      "sha256": "c2bddc9f147a78bda3222f1990c9b62bd885f19bd3bc5b6c116b4ea4e38119d4"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2027/results.json",
+      "sha256": "25d77f3238f355cbb6d3f2d1f4146de9c6bc99ce5845cd39a725bb638cfe316c"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2027/robustness_results.json",
+      "sha256": "974195e945a51c3e061e07bd9de092139be33dd541e9521e6c589bcad0b9664e"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2028/results.json",
+      "sha256": "4130143b27e8a12166ad8ce3b57028e222d3607f2793e2d66ff88cc5dcc348b9"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2028/robustness_results.json",
+      "sha256": "28ab719d1e9e179d5dc66ba71855cd615769cf4bca8f5c0de6512548d5df1241"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2024/results.json",
+      "sha256": "e4ff159ca641c1f27f5ceda273a9c4ac4fd6881f017c72895f1b8c7d5a3658dc"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2024/robustness_results.json",
+      "sha256": "d029b3afbd10cd2303d243446f7acdcc1ececcf79d5aef1eb2ba72aad0501faa"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2025/results.json",
+      "sha256": "dc7c5a14b5a7c67352c11f768f3abf0916a73cd3b3816b23473b45d83034d285"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2025/robustness_results.json",
+      "sha256": "aaa7f3ab11d311878df470cceddb05783a1b45a8d4f459466f636861dfd15f36"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2026/results.json",
+      "sha256": "27efd15e0ba56a4ac5d8e72a1f905db638c23c72cb828bb28554b120908964c8"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2026/robustness_results.json",
+      "sha256": "2c037a4ed861e54d245459a6d83ddcf70f3dc4349634f2309ae7ca9b95c8feff"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2027/results.json",
+      "sha256": "917b6c16ac65338478993d3685023613a26914782b0978894e43c1b00937d045"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2027/robustness_results.json",
+      "sha256": "e614f89075706bb020f003a97379a462eec605e7eb237962d8771af412905e2a"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2028/results.json",
+      "sha256": "e5eae6457bb59ffb6cf978ae151df372b276165664da005206ad60bff8e22bf6"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2028/robustness_results.json",
+      "sha256": "81c8b6fcad2214c8c6e607283462feb9d5cd585e57fadb46c96e6ca2526e7a96"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2024/results.json",
+      "sha256": "27c5e0a459e684485520524b46974b83686e544c9f96f4acb033a1bb3d985c8e"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2024/robustness_results.json",
+      "sha256": "f0044097f5da195ad6538b41720be31e3f51cbed7899fe408b34213e8aea41b9"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2025/results.json",
+      "sha256": "2b3d52a333918663e401a05ab7e82733f0f842030558674a211e4a032024e46d"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2025/robustness_results.json",
+      "sha256": "8141935dfb9bfdeddcc2fe4f81e7bb966f54fae37ffb3ba8e09d7cc19f5fca68"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2026/results.json",
+      "sha256": "3112794fff40fdf770d3cf77845b75907a2678b4003b976a6cd5c2750962a0e1"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2026/robustness_results.json",
+      "sha256": "f9dd98d6ce78881d4621266ec070a0703475d50c49b07c6e3206d4394f84b685"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2027/results.json",
+      "sha256": "1cd2268c8e2c6b0dcd22a3d0cb5ac8c304a43c634ccc2791596aba071f4541e0"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2027/robustness_results.json",
+      "sha256": "ecf749128d406f5fcbdf272e9583abd0cbab1e28eae7ab82de0a6909aabc12b1"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2028/results.json",
+      "sha256": "5c9cfe1db6bd69d9c8c3d8a80c4f8e978f98e1700ea65b63c519daddee7e56c1"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2028/robustness_results.json",
+      "sha256": "ad9a5976033edb58137d65d135eff3ee35cf74b00cdd324068d9504aca1fe253"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2024/results.json",
+      "sha256": "fec453720ee7b2698b668709de172cc93543a0ffe8d47ef82731ae885817bcfa"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2024/robustness_results.json",
+      "sha256": "3b7ee8adde0ed281495c5108061bd1657324996ec1d052d7fbea0aa072e1fa57"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2025/results.json",
+      "sha256": "36988660ed5ee64700d53f59b71cec6ae1fd68f828b15277dcab28f742f5fe8d"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2025/robustness_results.json",
+      "sha256": "4017c9df47ae2189dd3b3dc132c3b8917708f589c38f2d76788a3c6b6fe2c573"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2026/results.json",
+      "sha256": "91703083eca912f77678e248064cd604539698c400e6c7c8c84d3bf8f653f773"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2026/robustness_results.json",
+      "sha256": "937deddad1f30fac7b1a251c18794ce5e2db9e99487386994716af3a84d5a7a7"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2027/results.json",
+      "sha256": "2267ffed7d5258ebf97c02794d8f64e358bb061a5d3c66526967b90b45c90808"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2027/robustness_results.json",
+      "sha256": "c60b6401480d5e3c003d9be916b654d409d53c5a8ddc6893cd6da8357963cb4f"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2028/results.json",
+      "sha256": "8fdb3b076af5b2e97b0ae96c74fea770de5abb49fd95f4045a7988baaf438146"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2028/robustness_results.json",
+      "sha256": "31048b9ea06d0ba77baf5b25951d7291761c6d007ebad2f6519dc188817d6a72"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2024/results.json",
+      "sha256": "690659c9882c84761cdf3883d276df32075e5846a223a1f554011379b3be302e"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2024/robustness_results.json",
+      "sha256": "98bb31dbccfc6a68e38d1df8c157755314ccb90cc8a1ff33fec3fbadb2052458"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2025/results.json",
+      "sha256": "8da842012a68e7e51379ac3d2bcaade2cc22f2ff725e81c6ba135492ab592b03"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2025/robustness_results.json",
+      "sha256": "4152bc38486c549968a7c69b0271226f4c56c8cf1aef4fdba686ded366c61172"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2026/results.json",
+      "sha256": "d6e23c3635a3b939b61b3adcdfeb2e43528e5208e82d667fd2bf570bd027a4bb"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2026/robustness_results.json",
+      "sha256": "a942be9db3918abd69ba7d1d0d36097f58fa1d78c776ecfe10e5868ccb7d35db"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2027/results.json",
+      "sha256": "8291ebf6ceb1c2dbe738bc0821a5e0d9d4c96546cc2bb860dc19717646ba1180"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2027/robustness_results.json",
+      "sha256": "0f1d0f5ad2d002fbe8ab765af49937f5c49c562cd07dbad7fec875fa645de3b5"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2028/results.json",
+      "sha256": "c4d263ecde1b189f3dd5a974d6b79d094f33966a42f1fbf34bf2afe6fb75de51"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_recency_masked_seed2028/robustness_results.json",
+      "sha256": "b83b0a02e588473442a2e6978bfaea70f050ae284ecd26eb64fa684658a6b047"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_substitution_masked_seed2028/results.json",
+      "sha256": "ba41ec9f5d66cf7070a17ce20a947f03a77596d1ab452e89728d65b5e65c2d8e"
+    },
+    {
+      "path": "experiments/srgnn_ssl_diginetica_final_substitution_masked_seed2028/robustness_results.json",
+      "sha256": "4083657b6049cb690001d6c5ec03dc0efc075c765cd8f24dcbabd042347563aa"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget010_seed2028/results.json",
+      "sha256": "7a839ec129202487bdaaefd10d63d288df8d01f4eb32d87c61a3226e7637c6fb"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget010_seed2028/robustness_results.json",
+      "sha256": "f1eeacfb0a2188814358e6dbe297d288c2835ff2935187c1e2477d8b96ec9a29"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget010_stochastic_seed2028/results.json",
+      "sha256": "176ce91064ab7c32320d57a927ecee364f5e66785d30d9a16ff65c8a1ae6bad7"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget010_stochastic_seed2028/robustness_results.json",
+      "sha256": "b032cc2bdec3e03b9a4ab47f3c8cfee7bdb105696c7af27c4ab575f1a6b179ac"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2024/results.json",
+      "sha256": "24e5876f3522d2141ebab299447e4e84798749a718953a74cba171921e0968df"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2024/robustness_results.json",
+      "sha256": "c5c94545e898e42b1f65af0ccad31eebc92af9b37130c2bc09980af341c86543"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2025/results.json",
+      "sha256": "13b68f3bb9891c1105401f6b488bfd1451d5583324b0e2803d7c13dce451d2e5"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2025/robustness_results.json",
+      "sha256": "283cb1b14ab7f76fd32cbd4f03c50db3c4335e3ebe3846254d8badaf93649670"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2026/results.json",
+      "sha256": "ab2cbe6363fc5056007705b078cae042ca7fc40f88e713aa2a49ede67d239df4"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2026/robustness_results.json",
+      "sha256": "6029e9dbef7b8996b5e9b8c482dd8117ca2c45cbf9d0eba985a8d8623ef0c911"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2027/results.json",
+      "sha256": "88e9d3138f6b11c34c64d520acaffc5d5cfbd5083f067f5b6e3a05821175e233"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2027/robustness_results.json",
+      "sha256": "dd243d7a8560559d4505b7130dd7feda6f12ef81df790a7d3128b0e639571b00"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2028/results.json",
+      "sha256": "91893d5b96b4a28df0c1379d63726a67ac24b2fa4be92916dd0d40821439e779"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_seed2028/robustness_results.json",
+      "sha256": "0a2c2755a5c4ad87222e998a00be374ad94b79edb74ff7fd266b6402ecb6b89c"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_stochastic_seed2028/results.json",
+      "sha256": "b0fc4fd6cb364dda04c6facb306890487eb4ae549874242beab51e0db5d13d06"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_diginetica_budget020_stochastic_seed2028/robustness_results.json",
+      "sha256": "3de6eeacefc615203bacf2b7e9b192ea67fc40afdabadc763af5854891a8b913"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2024/results.json",
+      "sha256": "685ebe50459cd3565510022be326c6d2b513082b2d9a2527e01a1f53883c5890"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2024/robustness_results.json",
+      "sha256": "6f0a9dd0cef7e95f4f22f4c1b75ad26823669df39b06e456fcda2e3b522b2b31"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2025/results.json",
+      "sha256": "4619fbda1a381c011044c9324c255393b04ebb11c43d0f34c8853e71e6037581"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2025/robustness_results.json",
+      "sha256": "b54e2abebe3acbfdc2ba10e392f476bd3d94c1b5c5971925d68b0100bdca34e4"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2026/results.json",
+      "sha256": "74449d819b08714d3536620d1130c32e63638d4c5a4def9c70e5642b51b69f15"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2026/robustness_results.json",
+      "sha256": "0aab9cb4564ad5814227ff18ff51b3da2a57869498cbd7eb34711b19f69732be"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2027/results.json",
+      "sha256": "6dda4e4843669c94e99cdead59f552339e4350a5dc86e9246b6244175f05a199"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2027/robustness_results.json",
+      "sha256": "6d7d24bcd990b9ff1ca752ded0cf3c86b04ed623fcfe9fbe14efc2e560f7b7d1"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2028/results.json",
+      "sha256": "f51974e8e33485cda9062a22666a4542195859f157263272691660f209122ed5"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_masked_seed2028/robustness_results.json",
+      "sha256": "e23e28b848aec05b88e5e95f8df58dfb31e795947050223c4763ccda2929cb4e"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2024/results.json",
+      "sha256": "e31d1225e6b4b18b251ba36bca9c62289bbdbb8ef1717ba600c20d365d143540"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2024/robustness_results.json",
+      "sha256": "6e45a3a3f79ebc388620c916c5abbf37de06ef21128f8e7f32c1734399731d34"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2025/results.json",
+      "sha256": "92d4c01f627864ac49d2492dc24646e70a37f2bf8a86b63f8caf8e25974ff520"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2025/robustness_results.json",
+      "sha256": "1375a4d5ba287c78ac13eca865406062a417cce514a4bee1a92d6b6060b434b6"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2026/results.json",
+      "sha256": "448bb4775bcbed14d772b50600eb05267b6efd79bcc1eeb15f5fba29229fc660"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2026/robustness_results.json",
+      "sha256": "c00555ca0a2061378b84cb7b7dac9f35fabd935e26ccb65620a15864a912add7"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2027/results.json",
+      "sha256": "24c2c4559390df5f037bc9fd162d9deee130ae2a73d83e99941f9c930e265f62"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2027/robustness_results.json",
+      "sha256": "26e957c3c3854d8a74132f5b5d7978229d626dcf41cf0257c819d700f82c0b36"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2028/results.json",
+      "sha256": "1f74d804a4d5462b833391fee398b19f7f07e9788d752f72581005ca52c5a244"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_budget020_seed2028/robustness_results.json",
+      "sha256": "99ab4237f45903230c0d2a5992b87223fc377da132d8dcc5b5d9cb2aa562f836"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_substitution_budget020_masked_seed2028/results.json",
+      "sha256": "0e93bc08d8b16a56e2171cfbd1a7f155f7b921390c1480cc5adc5930d5800432"
+    },
+    {
+      "path": "experiments/srgnn_ssl_recency_retailrocket_substitution_budget020_masked_seed2028/robustness_results.json",
+      "sha256": "d9d2fead036ea78f2e0bcec88938aca9c973c56846cbe43512c0db089ae49f4b"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget010_seed2028/results.json",
+      "sha256": "da6fb1445449b7738581b7d164d2af1704fc54a8340bd535ad2b0f56f451e16d"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget010_seed2028/robustness_results.json",
+      "sha256": "e1e38bd1b4c36d9575cb9c3d96f94e60d14646df47af91d5870e17d1cfc244b3"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget010_stochastic_seed2028/results.json",
+      "sha256": "dafacd091fcdf091640961687599eade041dfc5b793c154ee859ae82ebff3c48"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget010_stochastic_seed2028/robustness_results.json",
+      "sha256": "1c8ddee5c15d2ad2e29c9465e2323c54e25437d67a0da57e008f9c28cad87531"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2024/results.json",
+      "sha256": "b147576d3b3cecfc142bb0fef47e2a968b2388f412eb75be1353ab95e6290ac7"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2024/robustness_results.json",
+      "sha256": "39f900ec72c9c52e920d54e72b76fa51cc4602bed14983d2d221103953066e11"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2025/results.json",
+      "sha256": "1b9185fb62ea021873622eb482fbf15531b3c172cd759be13299bdf450044d1b"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2025/robustness_results.json",
+      "sha256": "e26b3b0d750a38321bcd0ea1795029939eb254e699a8560461a21538d0bbc782"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2026/results.json",
+      "sha256": "fcf6a32023531a31466729e7c99a5153a2303db07f99c8c5812ff1959e57214c"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2026/robustness_results.json",
+      "sha256": "c0ec4d2c018114534a0b5f35d70e6d0b3fe41ed5cd705a6a196cbe2010307159"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2027/results.json",
+      "sha256": "edf9ae3270456e1833d4832821b0463bafef70a518605ef7b9da984722e55843"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2027/robustness_results.json",
+      "sha256": "a08d487b7e3206db22a43f7225636d34b79405a4b7ae831e67e61742ec4fa9d7"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2028/results.json",
+      "sha256": "2949b3535aeacc2e27dae137cc57cad84198e62161dfd97c2dcb39bad5648b22"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_masked_seed2028/robustness_results.json",
+      "sha256": "9ff206453ad04353bf70e111c1a345607b5784164d70d30bcd66c1c68170946a"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_seed2028/results.json",
+      "sha256": "9cc06c4eef371f564d3383e9abd8788c7dc0f04bf0bff63a84ffacd63de6c95b"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_seed2028/robustness_results.json",
+      "sha256": "417f871a8fec5b5a7f6fed1a60ef98f79efe8f7a6f12b98491dd26f424df6bc8"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_stochastic_seed2028/results.json",
+      "sha256": "016a5fd07f17db71f5abdc1eefb47def6478d6f3d4f65c5152cffef7164318f6"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_diginetica_budget020_stochastic_seed2028/robustness_results.json",
+      "sha256": "54f5b9b945525f60411c794e8eff94b46f6fd62a12d9f5f0c1bfbe6f170b5d44"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2024/results.json",
+      "sha256": "21d2e2b336cd57c42498ec5127e4d0d2e8eae1cf6326b67555b51a2dd1a546cc"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2024/robustness_results.json",
+      "sha256": "c524adc45a4e5aa0a1da4a4f93614d1ff9fc1aecbd68db6693be24cfb19e8962"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2025/results.json",
+      "sha256": "a66c87936eff0352f34e2bac283174adbc373eced931d0994a9bb790f2bf4cbe"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2025/robustness_results.json",
+      "sha256": "75405a44e47c1f8ec1a14fbf611db433949aecb39d2c538a84d1697ad5f74400"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2026/results.json",
+      "sha256": "de6c86e9f2f59a9e706d5e123d364786e701cc74b98968da3e433d64ea029dbc"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2026/robustness_results.json",
+      "sha256": "9822e91636731148624f50c47e45aaf8b3632ca4b0c45589ef523fefcbe57800"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2027/results.json",
+      "sha256": "10ee534ec5cdeb75afc389bc5d5bad2b7d472323dfbab69f38ea40b73f768077"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2027/robustness_results.json",
+      "sha256": "c43eaa91aee3d28d2d54d8d7c42abea9f3c6c7ac545c6799b0695855e36ccf62"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2028/results.json",
+      "sha256": "ed0659780b2b1b26110285d1486bce2d9b14a5fa5474c736dc05c805157cdc74"
+    },
+    {
+      "path": "experiments/srgnn_ssl_uniform_retailrocket_budget020_masked_seed2028/robustness_results.json",
+      "sha256": "25b29c510cbe867db58f8fcde1df1a0a7be5acd7096256de0e7df4825fcb7953"
+    },
+    {
+      "path": "experiments/sasrec_diginetica_global_recursive_seed2028/stratified_length_results.json",
+      "sha256": "01c9aec5f8f9e975218af311a5c1d34443d60c1a94898d47fdfd739c7680f4c4"
+    },
+    {
+      "path": "experiments/sasrec_retailrocket_global_recursive_seed2028/stratified_length_results.json",
+      "sha256": "13742da0f328d74a4daee7b73426e7188843268285a144449d30d98353018f47"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_deletion_aug_seed2028/stratified_length_results.json",
+      "sha256": "f2986a0ab006aa8416cd9a4ccac6cc82c2a982a03cbeed864b560c37550f8188"
+    },
+    {
+      "path": "experiments/srgnn_diginetica_global_recursive_seed2028/stratified_length_results.json",
+      "sha256": "d7bf51717ecde80619d57f170b88a9f1aaeb282802f99efea4ca7494b0326532"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_deletion_aug_seed2028/stratified_length_results.json",
+      "sha256": "83d76b26b37a4f85e2c4bbe1a03d67c88fcae9ddb1c4f8e549ba1d6dceefb4f8"
+    },
+    {
+      "path": "experiments/srgnn_retailrocket_global_recursive_seed2028/stratified_length_results.json",
+      "sha256": "14effdf968da5911cbe5641c78fc6df4a2eb2ee1f5e742dbf4836510618ce1f0"
+    }
+  ],
+  "training_history_rows": 1049,
+  "stratified_result_rows": 18,
+  "generated_date": "2026-12-01",
+  "poster_ref": "1d96cd038a7f66f13dbdac407dfd549bc9c022eb",
+  "software_notes": "Recorded software/hardware are retained per run; no model training or private artifact download is performed by this builder."
+}
