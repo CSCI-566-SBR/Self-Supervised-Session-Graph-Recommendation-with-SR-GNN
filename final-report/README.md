@@ -1,8 +1,8 @@
 # Final report — editable LaTeX / Overleaf source
 
-**Start with `main.tex`.** This is the requested research-paper version, using the same ACL preprint style as `midterm-report/main.tex`. `final-report-overleaf.zip` is a self-contained source package: upload it to Overleaf as a new project and select `main.tex` as the main document, with pdfLaTeX. No Python, dataset access, or model training is needed to compile the included tables and figures.
+**Start with `main.tex`.** This is the requested research-paper version, using the same ACL preprint style as `midterm-report/main.tex`. The editable LaTeX source, style files, bibliography, tables, and figures are tracked directly in this directory. Once the report is finalized, sync these files to Overleaf and select `main.tex` as the main document, with pdfLaTeX. No Python, dataset access, or model training is needed to compile the included tables and figures.
 
-The checked layout has **10 main-text pages**, followed by references, **one contribution page**, and appendices. A compiled final-report PDF is not included in this checkout or the source ZIP. Compile `main.tex` in Overleaf or locally to generate `main.pdf`, and review the layout after edits.
+The checked layout has **10 main-text pages**, followed by references, **one contribution page**, and appendices. A compiled final-report PDF is not tracked in Git. Compile `main.tex` in Overleaf or locally to generate `main.pdf`, and review the layout after edits.
 
 The PDF at the repository root (`Self_Supervised_Session_Graph_Recommendation_with_SRGNN.pdf`) is the original proposal, not the final report. Earlier Markdown/HTML drafts are retained for continuity.
 
@@ -69,4 +69,4 @@ Scores are multiplied by 100; noisy summaries average the nine corruptions withi
 
 ## Submission reminder (course instructions supplied by the team)
 
-Aim for 8–10 main-text pages, excluding references/appendices; include references and the one-page team-agreed contribution statement. One teammate submits one PDF on Gradescope by **December 7, 11:59 PM Pacific**, adding every teammate to the submission. Each member must separately submit the required peer evaluation. The source package is for editing; the team should compile and review its completed version before submitting.
+Aim for 8–10 main-text pages, excluding references/appendices; include references and the one-page team-agreed contribution statement. One teammate submits one PDF on Gradescope by **December 7, 11:59 PM Pacific**, adding every teammate to the submission. Each member must separately submit the required peer evaluation. The team should compile and review the completed LaTeX source before submitting.
