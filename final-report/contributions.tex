@@ -1,5 +1,5 @@
 % Exactly one standalone contribution page. No roles or agreement are invented.
-% Two descriptions were supplied by the user; complete the remaining three
+% Three descriptions were supplied by the users; complete the remaining two
 % and obtain approval from all members before submission.
 \typeout{CONTRIBUTIONS_START_PAGE=\thepage}
 \section*{Team Contribution Statement}
@@ -8,7 +8,7 @@
 \textbf{Course:} CSCI-566, University of Southern California
 
 \medskip
-\noindent\textbf{Draft for team review.} Alekhya's and Bhaskar's descriptions are supplied below. The remaining three descriptions and group agreement/date must be completed before submission.
+\noindent\textbf{Draft for team review.} Alekhya's, Bhaskar's, and Shwetha's descriptions are supplied below. The remaining two descriptions and group agreement/date must be completed before submission.
 
 \bigskip
 \begingroup\small
@@ -20,7 +20,7 @@
 Alekhya Nadimpalli & I developed the dataset preprocessing and controlled perturbation pipeline for Diginetica and RetailRocket, including session construction, recursive filtering, chronological train/validation/test splitting, training-only item mapping, and prefix--target generation. I implemented reproducible deletion, substitution, and mixed-noise evaluation datasets with target-preservation checks. I also created the shared processed-data interface, validation tests, checksums, documentation, and Hugging Face upload/download integration so teammates could use consistent artifacts.\\[8pt]
 Bhaskar Mahajan & I adapted SASRec for full-catalog session-based recommendation and developed the shared training, validation, and evaluation harness, including validation-MRR checkpoint selection and unified clean/corrupted test evaluation. I contributed to the research formulation and carried out the implementation audit for the recency-aware SSL extensions---diagnosing identical augmented graph views in short sessions, designing the identical-pair masking fix and substitution-view ablation, and verifying zero-SSL equivalence. I orchestrated the parallelized multi-seed Slurm array sweeps on CARC across Diginetica and RetailRocket, aggregated five-seed accuracy and robustness metrics, and handled PR/code reviews alongside final report and poster analysis.\\[8pt]
 Rylan Nathan Lewis & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
-Shwetha Sadanand & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
+Shwetha Sadanand & Implemented and validated the reproducible SR-GNN baseline pipeline, including the model-side processed-data interface, session-graph construction and batching, SR-GNN architecture, training and evaluation runner, experiment configuration, seed handling, tests, and documentation. Integrated the frozen dataset artifacts and the team's shared ranking metrics, recorded the initial Diginetica baseline, and developed the multi-seed experiment runner. Executed and archived baseline and robustness experiments on USC CARC, including the aligned SASRec and SR-GNN-DA runs needed to complete five-seed comparisons across both datasets. Established and verified the baseline reproducibility protocol across artifact checksums, candidate vocabularies, ranking semantics, seed alignment, and experiment metadata; analyzed the resulting baseline comparisons and reviewed later model integrations for consistency with the shared evaluation protocol. Also contributed to the technical review of the poster and final report.\\[8pt]
 Yash Jain & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
 \bottomrule
 \end{tabular}

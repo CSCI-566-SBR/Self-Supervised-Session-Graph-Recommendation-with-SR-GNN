@@ -6,6 +6,8 @@
 \end{table*}
 
 \subsection{Reference models and augmentation control}
+Under our protocol, five-seed SR-GNN averages 49.575 Recall@20 and 17.118 MRR@20 on Diginetica, compared with the originally reported 50.73 and 17.59 \citep{wu2019session}. Differences in preprocessing and evaluation prevent attributing this gap to the architecture alone.
+
 Table~\ref{tab:primary} reports the complete primary Recall/MRR comparison. SASRec exceeds SR-GNN on clean and mean-corrupted Recall@20 and MRR@20 in every paired seed on both datasets. Its clean Recall advantages are 2.634\pp{} on Diginetica and 2.769\pp{} on RetailRocket. It is the strongest measured reference, including lower relative degradation in the repeated comparison. This supports the implemented model under this protocol, not a universal claim that self-attention is intrinsically immune to noise.
 
 SR-GNN-DA is below the Diginetica backbone on the mean metrics. On RetailRocket it improves clean Recall by 0.236\pp{} and mean-corrupted Recall by 0.265\pp{}, with both directions positive in all five seeds. These gains are slightly larger than those of Unmasked Recency SSL. DA's RetailRocket MRR changes are small and mixed across seeds. Thus a simple supervised augmentation control is competitive, and a Recall gain alone cannot be attributed uniquely to the contrastive objective.
