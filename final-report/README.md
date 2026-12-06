@@ -2,18 +2,18 @@
 
 **Start with `main.tex`.** This is the requested research-paper version, using the same ACL preprint style as `midterm-report/main.tex`. `final-report-overleaf.zip` is a self-contained source package: upload it to Overleaf as a new project and select `main.tex` as the main document, with pdfLaTeX. No Python, dataset access, or model training is needed to compile the included tables and figures.
 
-The checked layout has **10 main-text pages**, followed by references, **one contribution page**, and appendices. A temporary PDF was compiled only to validate the source; the ZIP contains no PDF. Earlier Markdown/HTML/PDF drafts in this directory are retained for continuity and are not the requested LaTeX deliverable.
+The checked layout has **10 main-text pages**, followed by references, **one contribution page**, and appendices. `final-report.pdf` in this directory is the freshly compiled LaTeX preview. The source ZIP contains no PDF. The PDF at the repository root (`Self_Supervised_Session_Graph_Recommendation_with_SRGNN.pdf`) is the original proposal, not the final report. Earlier Markdown/HTML drafts are retained for continuity.
 
 ## Edit the report
 
 - `sections/`: abstract, introduction, related work, data/perturbations, models/method, experiments, primary results, supporting ablations, discussion, conclusion.
-- `contributions.tex`: five-row contribution table. All contributions are intentionally blank for the team to complete. The repository identifies Alekhya Nadimpalli, Bhaskar Mahajan, Rylan Nathan Lewis, Shwetha Sadanand, and Yash Jain. The author list contains these five members; group agreement remains for the team to complete.
+- `contributions.tex`: five-row contribution table. Alekhya's and Bhaskar's user-supplied descriptions are filled in; the other three remain for the team to complete. The repository identifies Alekhya Nadimpalli, Bhaskar Mahajan, Rylan Nathan Lewis, Shwetha Sadanand, and Yash Jain. The author list contains these five members; group agreement remains for the team to complete.
 - `appendices.tex`: all 69 canonical runs, secondary metrics, condition-level backbone results, prefix-length evaluation, ablations, diagnostics, timing, historical checks, and provenance.
 - `tables/`: editable LaTeX tables generated from audited numerical exports.
 - `references.bib`: cited research papers; `acl.sty` and `acl_natbib.bst` are bundled from the midterm.
 - `figures/`: publication figures; PNGs compile directly and corresponding SVGs remain editable.
 
-Before submission, complete contributions, obtain all members' agreement, and check the agreement box/date. Recompile after edits because pagination can change. Nothing is committed or pushed by report generation.
+Before submission, complete the remaining three contributions, obtain all members' agreement, and check the agreement box/date. Recompile after edits because pagination can change. Nothing is committed or pushed by report generation.
 
 ## Coverage and interpretation
 

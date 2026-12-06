@@ -1,5 +1,6 @@
 % Exactly one standalone contribution page. No roles or agreement are invented.
-% Replace every placeholder and obtain approval from all members before submission.
+% Two descriptions were supplied by the user; complete the remaining three
+% and obtain approval from all members before submission.
 \typeout{CONTRIBUTIONS_START_PAGE=\thepage}
 \section*{Team Contribution Statement}
 \label{sec:contributions}
@@ -7,25 +8,23 @@
 \textbf{Course:} CSCI-566, University of Southern California
 
 \medskip
-\noindent\textbf{Draft for team completion.} The group will complete the descriptions below and review them together. The five team members are listed below; contribution descriptions remain to be completed and agreed to by everyone.
+\noindent\textbf{Draft for team review.} Alekhya's and Bhaskar's descriptions are supplied below. The remaining three descriptions and group agreement/date must be completed before submission.
 
 \bigskip
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}p{0.27\textwidth}p{0.68\textwidth}@{}}
+\begingroup\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.73\textwidth}@{}}
 \toprule
-\textbf{Team member} & \textbf{Agreed contribution(s)}\\
+\textbf{Team member} & \textbf{Contribution description}\\
 \midrule
-Alekhya Nadimpalli & \rule{0pt}{3.6em}\textit{To be filled by the team.}\\
-Bhaskar Mahajan & \rule{0pt}{3.6em}\textit{To be filled by the team.}\\
-Rylan Nathan Lewis & \rule{0pt}{3.6em}\textit{To be filled by the team.}\\
-Shwetha Sadanand & \rule{0pt}{3.6em}\textit{To be filled by the team.}\\
-Yash Jain & \rule{0pt}{3.6em}\textit{To be filled by the team.}\\
+Alekhya Nadimpalli & I developed the dataset preprocessing and controlled perturbation pipeline for Diginetica and RetailRocket, including session construction, recursive filtering, chronological train/validation/test splitting, training-only item mapping, and prefix--target generation. I implemented reproducible deletion, substitution, and mixed-noise evaluation datasets with target-preservation checks. I also created the shared processed-data interface, validation tests, checksums, documentation, and Hugging Face upload/download integration so teammates could use consistent artifacts.\\[8pt]
+Bhaskar Mahajan & I adapted SASRec for full-catalog session-based recommendation and developed the shared training, validation, and evaluation harness, including validation-MRR checkpoint selection and unified clean/corrupted test evaluation. I contributed to the research formulation and carried out the implementation audit for the recency-aware SSL extensions---diagnosing short-session identical-graph collapse, designing the identical-pair masking fix and substitution-view ablation, and verifying zero-SSL equivalence. I orchestrated the parallelized multi-seed Slurm array sweeps on CARC across Diginetica and RetailRocket, aggregated five-seed accuracy and robustness metrics, and handled PR/code reviews alongside final report and poster analysis.\\[8pt]
+Rylan Nathan Lewis & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
+Shwetha Sadanand & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
+Yash Jain & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
 \bottomrule
 \end{tabular}
-\renewcommand{\arraystretch}{1}
-
-\bigskip
-\noindent\textbf{Suggested scope:} dataset preparation, perturbation/artifact pipeline, baseline implementation, SSL augmentation/loss, experiment execution, analysis/figures, report writing, and presentation. Record shared work accurately; individual descriptions need not have equal length.
+\endgroup
 
 \bigskip
 \noindent$\square$ \textbf{Group agreement:} All team members have reviewed and agreed to the completed statement.\\[7pt]
