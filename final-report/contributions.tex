@@ -1,6 +1,7 @@
-% Exactly one standalone contribution page. No roles or agreement are invented.
-% Three descriptions were supplied by the users; complete the remaining two
-% and obtain approval from all members before submission.
+% One standalone contribution page.
+% Rylan/Yash descriptions are grounded in commit/PR history.
+% The user confirmed their approval and instructed recording group agreement
+% on December 6, 2026.
 \typeout{CONTRIBUTIONS_START_PAGE=\thepage}
 \section*{Team Contribution Statement}
 \label{sec:contributions}
@@ -8,7 +9,7 @@
 \textbf{Course:} CSCI-566, University of Southern California
 
 \medskip
-\noindent\textbf{Draft for team review.} Alekhya's, Bhaskar's, and Shwetha's descriptions are supplied below. The remaining two descriptions and group agreement/date must be completed before submission.
+\noindent The following statement summarizes each member's contributions to the project.
 
 \bigskip
 \begingroup\small
@@ -19,16 +20,16 @@
 \midrule
 Alekhya Nadimpalli & I developed the dataset preprocessing and controlled perturbation pipeline for Diginetica and RetailRocket, including session construction, recursive filtering, chronological train/validation/test splitting, training-only item mapping, and prefix--target generation. I implemented reproducible deletion, substitution, and mixed-noise evaluation datasets with target-preservation checks. I also created the shared processed-data interface, validation tests, checksums, documentation, and Hugging Face upload/download integration so teammates could use consistent artifacts.\\[8pt]
 Bhaskar Mahajan & I adapted SASRec for full-catalog session-based recommendation and developed the shared training, validation, and evaluation harness, including validation-MRR checkpoint selection and unified clean/corrupted test evaluation. I contributed to the research formulation and carried out the implementation audit for the recency-aware SSL extensions---diagnosing identical augmented graph views in short sessions, designing the identical-pair masking fix and substitution-view ablation, and verifying zero-SSL equivalence. I orchestrated the parallelized multi-seed Slurm array sweeps on CARC across Diginetica and RetailRocket, aggregated five-seed accuracy and robustness metrics, and handled PR/code reviews alongside final report and poster analysis.\\[8pt]
-Rylan Nathan Lewis & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
+Rylan Nathan Lewis & I implemented the budget-matched uniform and recency-aware SR-GNN SSL extension, including the shared-encoder contrastive objective, protected final transitions, and SSL configurations and tests. I refactored SSL-specific graph-view collation and batching, addressed implementation review feedback, and added augmentation diagnostics. I implemented optional stochastic rounding with a separate budget random-number stream and corresponding tests and configurations. I also developed reproducible result-collection, dataset-summary, and LaTeX-table export utilities with validation and output-safety tests.\\[8pt]
 Shwetha Sadanand & I implemented and validated the reproducible SR-GNN baseline pipeline, including model-side loading of the processed artifacts, session-graph construction and batching, the SR-GNN architecture, its training and evaluation path, experiment configuration, seed handling, tests, and documentation. I integrated the frozen datasets and shared ranking metrics, recorded the initial Diginetica baseline, and developed the baseline multi-seed runner. I executed and archived the SR-GNN, SR-GNN-DA, and SASRec baseline and robustness runs on USC CARC needed for five-seed comparisons across Diginetica and RetailRocket. I also verified artifact checksums, candidate vocabularies, metric definitions, seed alignment, and experiment metadata; analyzed the baseline comparisons; reviewed later model integrations for consistency with the shared evaluation protocol; and contributed technical review of the poster and final report.\\[8pt]
-Yash Jain & \rule{0pt}{2.8em}\textit{To be filled by the team.}\\
+Yash Jain & I implemented and integrated the supervised deletion-augmented SR-GNN control (SR-GNN-DA), distinct from contrastive graph augmentation. I added its training and robustness-evaluation configurations for Diginetica and RetailRocket, extended fixed training-prefix deletion and artifact handling, and added perturbation and robustness-invariance tests. I contributed the initial single-seed SR-GNN-DA clean and corrupted evaluations, separate from the later five-seed baseline study. I also submitted midterm-report updates describing the deletion protocol, DA results, and robustness figures.\\[8pt]
 \bottomrule
 \end{tabular}
 \endgroup
 
 \bigskip
-\noindent$\square$ \textbf{Group agreement:} All team members have reviewed and agreed to the completed statement.\\[7pt]
-\textbf{Date of agreement:} \underline{\hspace{1.8in}}
+\noindent$\boxtimes$ \textbf{Group agreement:} All team members have reviewed and agreed to the completed statement.\\[7pt]
+\textbf{Date of agreement:} December 6, 2026
 
 \vfill
 \noindent\small The contribution statement accompanies the team report. Each member must also complete the separate required peer evaluation after report submission, following the course instructions.

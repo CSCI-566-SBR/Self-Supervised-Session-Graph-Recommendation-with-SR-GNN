@@ -9,13 +9,13 @@ The PDF at the repository root (`Self_Supervised_Session_Graph_Recommendation_wi
 ## Edit the report
 
 - `sections/`: abstract, introduction, related work, data/perturbations, models/method, experiments, primary results, supporting ablations, discussion, conclusion.
-- `contributions.tex`: five-row contribution table. Alekhya's, Bhaskar's, and Shwetha's user-supplied descriptions are filled in; the other two remain for the team to complete. The repository identifies Alekhya Nadimpalli, Bhaskar Mahajan, Rylan Nathan Lewis, Shwetha Sadanand, and Yash Jain. The author list contains these five members; group agreement remains for the team to complete.
+- `contributions.tex`: five-row contribution table. All five contribution descriptions are filled in. Rylan's and Yash's descriptions are grounded in the reviewed commit/PR history; the user confirmed approval and requested recording group agreement dated December 6, 2026. The repository identifies Alekhya Nadimpalli, Bhaskar Mahajan, Rylan Nathan Lewis, Shwetha Sadanand, and Yash Jain. The author list contains these five members.
 - `appendices.tex`: all 69 canonical runs, secondary metrics, condition-level backbone results, prefix-length evaluation, ablations, diagnostics, timing, historical checks, and provenance.
 - `tables/`: editable LaTeX tables generated from audited numerical exports.
 - `references.bib`: cited research papers; `acl.sty` and `acl_natbib.bst` are bundled from the midterm.
 - `figures/`: publication figures; PNGs compile directly and corresponding SVGs remain editable.
 
-Before submission, complete the remaining two contributions, obtain all members' agreement, and check the agreement box/date. Recompile after edits because pagination can change. Nothing is committed or pushed by report generation.
+The contribution statement records group agreement and the date provided through the user's confirmation. Before submission, review the final statement and PDF together. Recompile after edits because pagination can change. Nothing is committed or pushed by report generation.
 
 ## Coverage and interpretation
 
