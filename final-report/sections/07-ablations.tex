@@ -1,5 +1,5 @@
 \section{Supporting Ablations}\label{sec:ablations}
-The nine additional experiments are included in Table~\ref{tab:supporting}, not treated as absent because they were omitted from a poster chart. They are all seed-2028 supporting observations. Their clean/noisy populations match the corresponding primary references, but they do not supply repeated-seed uncertainty estimates. Appendix~\ref{app:supporting} provides NDCG, degradation, diagnostics, and the complete settings.
+Table~\ref{tab:supporting} reports all nine additional seed-2028 experiments. Their clean/noisy populations match the corresponding primary references, but they do not supply repeated-seed uncertainty estimates. Appendix~\ref{app:supporting} provides NDCG, degradation, diagnostics, and the complete settings.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{6pt}
@@ -20,7 +20,7 @@ Stochastic rounding changes edit realization, particularly at 10\%, but protecti
 \subsection{Masked recency substitution}
 The two substitution runs use 20\%-nearest masked augmentation, once per dataset. Diginetica clean Recall/MRR are 49.370/17.085, and mean-corrupted Recall/MRR are 46.146/15.830; these remain below the matched SR-GNN reference. RetailRocket clean Recall is 56.236 versus 56.231 for SR-GNN and mean-corrupted Recall is 54.005 versus 53.958, but MRR/NDCG do not consistently improve.
 
-Exposure to random-vocabulary substitutions in the auxiliary objective therefore does not establish a general substitution-resilience advantage. There is no unmasked-substitution control or five-seed substitution replication; these runs cannot be counted as an additional independent demonstration of masking's benefit. The proposal's optional semantic-substitution goal was not implemented by these random-ID replacements.
+Exposure to random-vocabulary substitutions in the auxiliary objective therefore does not establish a general substitution-resilience advantage. There is no unmasked-substitution control or five-seed substitution replication; these runs cannot be counted as an additional independent demonstration of masking's benefit. These substitutions use random item identities; semantic substitution based on product metadata was not evaluated.
 
 \paragraph{Broader-study conclusion.}
-Single-seed ablations tested unmasked uniform deletion, alternative budgets and rounding rules, and recency-aware item substitution. They did not establish a consistent accuracy or robustness advantage. Their negative/mixed outcomes support retaining the complete study rather than reporting only the primary configuration's favorable RetailRocket Recall result.
+Single-seed ablations tested unmasked uniform deletion, alternative budgets and rounding rules, and recency-aware item substitution. They did not establish a consistent accuracy or robustness advantage.

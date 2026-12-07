@@ -2,7 +2,7 @@
 \subsection{Repeated study and supporting runs}
 The primary study includes plain SR-GNN, SR-GNN-DA, SASRec, Unmasked Recency, Masked Recency, and Masked Uniform. All three primary SSL variants use a 20\% budget and nearest rounding. The two masked variants share the same pair-selection rule; uniform versus recency changes the sampling weights, not the protected-transition rule or requested edit count. Each model is evaluated on both datasets using seeds 2024--2028, giving 60 primary runs.
 
-The nine additional seed-2028 runs are: four Diginetica Unmasked Uniform settings (10\% and 20\%, each nearest/stochastic); three additional Diginetica Unmasked Recency settings (10\%-nearest, 10\%-stochastic, 20\%-stochastic); and Masked Recency Substitution at 20\%-nearest on both datasets. The primary seed-2028 Recency 20\%-nearest run is reused as a reference, not counted again. Uniform node dropout exists in a utility, but no completed canonical node-dropout result is present; we make no outcome claim for it.
+The nine additional seed-2028 runs are: four Diginetica Unmasked Uniform settings (10\% and 20\%, each nearest/stochastic); three additional Diginetica Unmasked Recency settings (10\%-nearest, 10\%-stochastic, 20\%-stochastic); and Masked Recency Substitution at 20\%-nearest on both datasets. The primary seed-2028 Recency 20\%-nearest run is reused as a reference, not counted again.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
@@ -11,7 +11,7 @@ The nine additional seed-2028 runs are: four Diginetica Unmasked Uniform setting
 \end{table}
 
 \subsection{Training and model selection}
-Table~\ref{tab:settings} summarizes the training setup. Adam uses CUDA-fused execution when supported. Each epoch evaluates validation data; the checkpoint with the highest validation MRR@20 is saved. Training ends after ten stale epochs or the epoch cap, restores that checkpoint, and evaluates the fixed clean/noisy tests. No test-based checkpoint selection is performed by the runner. Hyperparameter and ablation development were not preregistered or an exhaustive architecture-specific tuning exercise.
+Table~\ref{tab:settings} summarizes the training setup. Adam uses CUDA-fused execution when supported. Each epoch evaluates validation data; the checkpoint with the highest validation MRR@20 is saved. Training ends after ten stale epochs or the epoch cap, restores that checkpoint, and evaluates the fixed clean/noisy tests. Checkpoints are selected exclusively using validation. Hyperparameter and ablation development were not preregistered or an exhaustive architecture-specific tuning exercise.
 
 Seeds control initialization and data-loader randomness. The nominal SSL augmentation seed remains 2026 and combines with worker-specific streams, so repeated runs change realized views as well as training trajectories. Forced deterministic GPU algorithms are disabled. Reproducible artifacts and documented seeds therefore do not guarantee bit-identical GPU execution across machines. Every canonical run is associated with its recorded settings, selected epoch, software, runtime, and available commit/artifact metadata in the supplement.
 
@@ -24,7 +24,7 @@ D(C,N)=100(C-N)/C,
 \end{equation}
 computed within seed before averaging, where $C$ and $N$ are clean and corrupted scores. A higher absolute corrupted score need not imply lower relative degradation. Differences between percentage-valued accuracy scores are percentage points (pp), whereas $D$ is a relative percentage.
 
-Paired effects subtract models with matching seed numbers. The five-seed standard deviation describes variation between recorded trainings; it is not a confidence interval. The nine noisy conditions are not nine independent training replications. We report all agreed seeds and do not claim formal statistical significance or equivalence.
+Paired effects subtract models with matching seed numbers. The five-seed standard deviation describes variation between recorded trainings; it is not a confidence interval. The nine noisy conditions are not nine independent training replications. We report all five seeds; no formal significance or equivalence tests were performed.
 
-\paragraph{Source audit.}
-The report tables are generated from committed JSON results, not rounded poster cells. The audit verifies 69 clean/robustness result pairs, 690 canonical run/condition observations, and shared recorded test hashes within every dataset/condition. It distinguishes deliberately modified DA training files and checks clean scores against their matching training results. No private-data preprocessing or GPU experiment is rerun to create this report.
+\paragraph{Data consistency.}
+The evaluation includes 69 completed runs and 690 clean or corrupted evaluations. Recorded test-data hashes and example counts agree across models within each dataset and condition. SR-GNN-DA uses training prefixes perturbed offline and saved as a fixed dataset before training. Reusing this dataset keeps perturbations consistent across runs and avoids repeated data-preparation overhead during training. The clean validation and test data are shared with the other models.

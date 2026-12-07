@@ -8,7 +8,7 @@ The final observed position provides local preference $\mathbf{s}_{l}$, while a 
 \mathbf{s}_{g} &= \textstyle\sum_k\alpha_k\mathbf{h}_{k},\qquad
 \mathbf{s}=\mathbf{W}_3[\mathbf{s}_{g}\Vert\mathbf{s}_{l}]+\mathbf{b}_3.
 \end{align}
-The inspected readout has no explicit softmax over positions. Candidate scores are $z_j=\mathbf{s}^{\top}\mathbf{e}_j$, using the same item table for input and output embeddings and excluding the padding row. Recommendation loss is full-catalog cross-entropy,
+The readout does not apply softmax normalization over positions. Candidate scores are $z_j=\mathbf{s}^{\top}\mathbf{e}_j$, using the same item table for input and output embeddings and excluding the padding row. Recommendation loss is full-catalog cross-entropy,
 \begin{equation}
 \mathcal{L}_{\mathrm{rec}}=-\log\frac{\exp z_y}{\sum_{j\in V}\exp z_j}.
 \end{equation}

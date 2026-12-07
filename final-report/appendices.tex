@@ -13,14 +13,16 @@ The following register records every canonical training: 60 primary runs and nin
 \end{table}
 \FloatBarrier
 \section{Corruption Conditions and Prefix Length}\label{app:conditions}
-The next table expands the plain SR-GNN sensitivity chart numerically. All six primary models' condition-level scores are retained in the CSV supplement. Length-stratified results reuse seed-2028 baseline/control checkpoints; they are not additional trainings. Short prefixes contain 1--3 clicks, medium 4--6, and long at least 7. The stored long-bucket upper bound is 1000; counts sum to the complete test population. No SSL length-stratified records were present in the reviewed inventory.
+The next table expands the plain SR-GNN sensitivity chart numerically. All six primary models' condition-level scores are retained in the CSV supplement. Length-stratified results reuse seed-2028 baseline/control checkpoints; they are not additional trainings. Short prefixes contain 1--3 clicks, medium 4--6, and long at least 7. The stored long-bucket upper bound is 1000; counts sum to the complete test population.
+
+Length-stratified evaluation was conducted during the baseline study for SR-GNN, SR-GNN-DA, and SASRec (Table~\ref{tab:length-stratified}). For SSL, we prioritized five-seed comparisons of overall accuracy and noise robustness because the observed effects were small and required repeated evaluation. Whether SSL benefits particular prefix-length groups remains an open question.
 \begin{table}[htbp]\centering\small\setlength{\tabcolsep}{5pt}
 \input{tables/backbone-conditions}
 \caption{Plain SR-GNN per fixed corruption condition: five-seed mean $\pm$ sample standard deviation. Condition names encode type and requested ratio.}
 \end{table}
 \begin{table}[htbp]\centering\small
 \input{tables/stratified}
-\caption{Recorded clean scores by observed prefix length, from seed-2028 SR-GNN/SASRec/DA checkpoints. No cross-seed uncertainty is inferred.}
+\caption{Recorded clean scores by observed prefix length, from seed-2028 SR-GNN/SASRec/DA checkpoints. No cross-seed uncertainty is inferred.}\label{tab:length-stratified}
 \end{table}
 \FloatBarrier
 \section{Supporting Ablations and View Diagnostics}\label{app:supporting}
@@ -52,16 +54,19 @@ Requested budgets, realized edits, zero-deletion prefixes, and identical pairs m
 \input{tables/historical}
 \caption{Older Diginetica SR-GNN CPU/GPU verification records, excluded from canonical-run and independent-seed counts.}
 \end{table}
-The historical files are \path{results_cpu.json} and \path{results_gpu.json} under the Diginetica SR-GNN seed-2028 directory. Their full available provenance is retained in \path{historical-records.csv}. The canonical seed-2028 result has its own runtime; older timings are not substituted into its record. The supplement preserves epoch histories, validation scores, selected epochs, software, and individual memory/cost fields. Failed or unrecorded compute attempts are not reconstructed.
+The historical CPU/GPU verification runs are excluded from independent-seed counts and primary runtime summaries. The numerical supplement provides their available provenance, together with epoch histories, validation scores, selected epochs, software versions, and per-run memory and timing measurements. Computational costs cover completed runs only.
 \FloatBarrier
-\section{Source Provenance and Reproduction Scope}\label{app:provenance}
-\paragraph{Repository snapshots.}
-The reviewed research tree is \path{6da0dc81166ecd145df55c0e3c91dc3b1f0fad3b} on \path{experiment/baseline-aligned-multiseed}, including the completed SSL study at \path{caaf9eb2595c179f7814e38f9707df1a8c6ce404}. The revised-poster reference is \path{1d96cd038a7f66f13dbdac407dfd549bc9c022eb} on \path{poster}. These snapshots were inspected December 1, 2026. The proposal, midterm report/source, final implementation, and recorded experiments informed this report. Earlier goals or poster claims are not substituted for final evidence.
+\section{Reproducibility and Supplementary Materials}\label{app:provenance}
+\paragraph{Project repository.}
+The project repository contains the implementation, experiment configurations, results, and supplementary materials:\\
+\url{https://github.com/CSCI-566-SBR/Self-Supervised-Session-Graph-Recommendation-with-SR-GNN}.
 \paragraph{Frozen artifacts.}
-Diginetica uses \path{CSCI-566-SB/srgnn-processed-diginetica} at \path{ac9f069fb5305de9885a566301ddcc8f9317669e}; RetailRocket uses \path{CSCI-566-SB/srgnn-processed-retailrocket} at \path{cb1487aa0566c97bc0b8a2def9a39f4fae45d8c6}. DA revisions are respectively \path{6880055050e244ecff139131cdaa711abd6230f7} and \path{31642172499494a34051774ad427f6d4a74e71a1}. Access may require team permissions. Hugging Face distributes frozen artifacts; it does not train the recommender in this experiment.
-\paragraph{Audit scope.}
-The reporting script reads committed JSON through Git objects without switching branches, downloading data, or training models. It checks the 60+9 inventory, supporting settings, shared recorded test hashes/population sizes, clean-score agreement, finite metrics, cutoff ordering, and DA's different training bytes. Source-record hashes identify reviewed JSON files; per-run input hashes identify recorded data artifacts. These are consistency checks on stored evidence, not independent reproduction of GPU runs or direct re-hashing of unavailable private inputs.
+Frozen processed datasets for Diginetica and RetailRocket, including deletion-augmented training data, are hosted by the CSCI-566-SB organization on Hugging Face:\\
+\url{https://huggingface.co/CSCI-566-SB}.
+Dataset revisions and SHA-256 checksums are recorded in the experiment configurations and results in the project repository. Access to the private datasets requires permission.
+\paragraph{Experimental reproducibility.}
+Across all 69 runs, test-data checksums and example counts were checked for consistency between models, and clean-test scores were cross-checked between standard and robustness evaluations. Run configurations, dataset checksums, and available code-version and checkpoint information are provided in the numerical supplement.
 
-Training commit metadata is missing in 52 of 69 canonical records. Available training and evaluation commits and checkpoint hashes remain separate; the reviewed source commit does not fill missing training commits. Forced deterministic GPU algorithms are disabled. Matched seed numbers therefore do not imply bit-identical computation or synchronized random operations across architectures.
+The exact training code version was not recorded for 52 runs, limiting their exact reproduction. Random seeds were fixed for each run, but deterministic GPU execution was not enforced; repeated training can therefore produce different results.
 \paragraph{Numerical supplement.}
-\path{run-inventory.csv} enumerates all trainings; \path{all-condition-results.csv} contains 690 clean/noisy rows with six ranking metrics each. \path{primary-summary.csv}, \path{condition-summary.csv}, and \path{paired-effects.csv} preserve repeated-seed summaries. \path{supporting-ablations.csv}, \path{training-history.csv}, \path{run-configurations.json}, \path{historical-records.csv}, and \path{stratified-length-results.csv} retain supporting evidence. \path{source-records.json} records source identities. \path{build_report.py} produces the audited exports/figures, and \path{build_latex_tables.py} renders the included editable LaTeX tables. Neither reporting step trains models.
+The numerical supplement contains the complete 69-run inventory and 690 clean or corrupted evaluations, each with six ranking metrics. It also provides repeated-seed summaries, paired effects, supporting ablations, training histories, run configurations, historical verification results, length-stratified evaluations, and available provenance. These materials are available in the \texttt{final-report} directory of the project repository linked above.

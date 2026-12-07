@@ -29,7 +29,7 @@ Figure~\ref{fig:noise} shows larger losses as corruption increases, with substit
 
 Higher corrupted accuracy is distinct from lower noise sensitivity. RetailRocket Unmasked Recency has a five-seed mean relative Recall drop of 3.989\%, compared with 4.014\% for SR-GNN, but improves the paired degradation in only two of five seeds. Mean relative MRR degradation is slightly worse: 4.193\% versus 4.180\%. Its repeatable absolute Recall gain therefore does not establish a general robustness improvement.
 
-On Diginetica, Masked Recency's mean Recall degradation is 6.503\%, versus 6.446\% for SR-GNN; its relative MRR degradation is also worse. An earlier single-seed retention improvement did not persist as a general five-seed advantage. Complete relative drops, corruption-specific summaries, and secondary NDCG/cutoff-10 results are retained in the appendices and numerical exports rather than omitted when they do not favor SSL.
+On Diginetica, Masked Recency's mean Recall degradation is 6.503\%, versus 6.446\% for SR-GNN; its relative MRR degradation is also worse. The appendices and numerical supplement provide complete relative degradation results, corruption-specific summaries, and secondary NDCG and cutoff-10 metrics.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=0.91\textwidth]{paired-effects.png}
