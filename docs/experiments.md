@@ -4,6 +4,56 @@ This document records reviewed experiment outcomes. The configuration files and
 machine-readable `results.json` files are the detailed sources of truth; this
 page summarizes the research purpose, result, and interpretation of each run.
 
+## Aligned five-seed baseline comparison
+
+**Status:** complete for clean and fixed-corruption evaluation
+
+**Seeds:** 2024, 2025, 2026, 2027, and 2028
+
+This comparison aligns SR-GNN, deletion-augmented SR-GNN (SR-GNN-DA), and
+SASRec with the seeds used by the primary SSL study. Every checkpoint was
+selected by validation MRR@20 and evaluated on the clean test set and the same
+nine fixed corruption conditions. Values are mean ± sample standard deviation
+across the five seeds and are multiplied by 100. The corrupted columns first
+average the nine conditions within each seed.
+
+| Dataset | Model | Clean Recall@20 | Clean MRR@20 | Mean corrupted Recall@20 | Mean corrupted MRR@20 |
+|---|---|---:|---:|---:|---:|
+| Diginetica | SR-GNN | 49.575 ± 0.159 | 17.118 ± 0.037 | 46.379 ± 0.145 | 15.912 ± 0.042 |
+| Diginetica | SR-GNN-DA | 49.484 ± 0.186 | 17.044 ± 0.048 | 46.267 ± 0.174 | 15.837 ± 0.047 |
+| Diginetica | SASRec | 52.209 ± 0.056 | 17.931 ± 0.040 | 49.370 ± 0.054 | 16.964 ± 0.035 |
+| RetailRocket | SR-GNN | 56.115 ± 0.116 | 32.174 ± 0.035 | 53.862 ± 0.090 | 30.829 ± 0.047 |
+| RetailRocket | SR-GNN-DA | 56.351 ± 0.133 | 32.177 ± 0.038 | 54.126 ± 0.115 | 30.864 ± 0.067 |
+| RetailRocket | SASRec | 58.883 ± 0.121 | 33.705 ± 0.058 | 56.948 ± 0.126 | 32.513 ± 0.047 |
+
+On Diginetica, SR-GNN-DA was below plain SR-GNN on clean MRR@20 in all five
+seeds. Its paired mean differences were -0.090 percentage points (pp) for clean
+Recall@20, -0.074 pp for clean MRR@20, -0.113 pp for mean corrupted Recall@20,
+and -0.075 pp for mean corrupted MRR@20. Deletion augmentation therefore did
+not improve Diginetica accuracy or robustness under this protocol.
+
+On RetailRocket, SR-GNN-DA improved clean Recall@20 by 0.236 pp and mean
+corrupted Recall@20 by 0.265 pp relative to SR-GNN, with both improvements
+appearing in all five paired seeds. Its MRR differences were much smaller and
+mixed: +0.003 pp clean and +0.035 pp averaged over corruptions. Its mean
+relative degradation was also slightly lower, but this did not hold in every
+seed and is not treated as a general robustness guarantee.
+
+SASRec exceeded SR-GNN on clean and mean corrupted Recall@20 and MRR@20 in all
+five paired seeds on both datasets. It also had lower relative corruption
+degradation in every seed. These results make SASRec the strongest evaluated
+accuracy reference, while SR-GNN remains the matched backbone for testing the
+graph-SSL intervention.
+
+Seeds 2024--2027 were run on Tesla P100 GPUs with PyTorch 2.4.1+cu121 from
+commit `caaf9eb2595c179f7814e38f9707df1a8c6ce404`. Deterministic GPU algorithms
+were disabled, matching the existing configurations. Their committed JSON
+copies normalize only `config.output_dir` to the repository-relative location;
+the untouched CARC records and checkpoints remain in the experiment backups.
+The older seed-2028 records provide the fifth measurement and have matching
+configurations and artifact checksums, although commit metadata is absent from
+several of those older files.
+
 ## SR-GNN on Diginetica: seed 2028
 
 **Status:** successful preliminary baseline run (one seed)
@@ -101,19 +151,18 @@ This run also represents only one random seed, and deterministic PyTorch
 algorithms were not forced. It should therefore be treated as a successful
 baseline validation run rather than the project's final aggregate result.
 
-After this preliminary run, deterministic PyTorch algorithms were enabled in
-the linked configuration for the final repeated-seed experiment. The exact
-configuration used by this earlier run remains embedded in its `results.json`.
+The subsequent five-seed comparison retained the configuration's
+`deterministic = false` setting and reports the observed variation explicitly.
+The exact configuration used by this earlier run remains embedded in its
+`results.json`.
 
 Original references:
 
 - [SR-GNN paper](https://arxiv.org/abs/1811.00855)
 - [Official SR-GNN implementation](https://github.com/CRIPAC-DIG/SR-GNN)
 
-### Remaining work before freezing the baseline
+### Baseline follow-up
 
-- Run the team's agreed additional seeds with the same frozen configuration and
-  processed artifact.
-- Report the mean and standard deviation of Recall@20 and MRR@20.
-- Record hardware and runtime for the final comparison environment.
-- Freeze the validated baseline commit before adding SSL functionality.
+The aligned five-seed clean and robustness comparison is recorded above. The
+machine-readable results retain the seed, configuration, dataset checksums,
+runtime, and available commit metadata for each run.
