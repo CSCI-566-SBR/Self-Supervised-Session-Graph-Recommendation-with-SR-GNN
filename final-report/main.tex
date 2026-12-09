@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+% Same ACL preprint layout as midterm-report/main.tex.
+% Main-text target: 8--10 pages, excluding references, contributions and appendices.
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{placeins}
+\graphicspath{{figures/}}
+\setlist{nosep,topsep=2pt,leftmargin=*}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{3pt}
+\newcommand{\Rtwenty}{\mathrm{Recall}@20}
+\newcommand{\Mtwenty}{\mathrm{MRR}@20}
+\newcommand{\Ntwenty}{\mathrm{NDCG}@20}
+\newcommand{\pp}{\ensuremath{\,\mathrm{pp}}}
+\title{Self-Supervised Session-Graph Recommendation with SR-GNN:\\Final Report}
+\author{Alekhya Nadimpalli\\\texttt{alekhyan@usc.edu}
+\And Bhaskar Mahajan\\\texttt{bmahajan@usc.edu}
+\And Rylan Nathan Lewis\\\texttt{rylannat@usc.edu}
+\AND Shwetha Sadanand\\\texttt{shwethas@usc.edu}
+\And Yash Jain\\\texttt{ysjain@usc.edu}}
+\date{}
+\begin{document}
+\setlength{\bibsep}{1pt}
+\maketitle
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-data}
+\input{sections/04-method}
+\input{sections/05-experiments}
+\input{sections/06-results}
+\input{sections/07-ablations}
+\input{sections/08-discussion}
+\input{sections/09-conclusion}
+\FloatBarrier
+\label{page:main-end}
+\typeout{MAIN_TEXT_END_PAGE=\thepage}
+\clearpage
+\bibliography{references}
+\clearpage
+\onecolumn
+\input{contributions}
+\clearpage
+\appendix
+\input{appendices}
+\end{document}

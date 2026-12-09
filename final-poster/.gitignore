@@ -1,0 +1,2 @@
+# Include the final poster PDFs despite the repository-wide PDF ignore rule.
+!*.pdf

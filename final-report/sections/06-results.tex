@@ -1,0 +1,37 @@
+\section{Primary Five-Seed Results}\label{sec:results}
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{7pt}
+\input{tables/primary-results}
+\caption{Primary results: mean $\pm$ sample standard deviation over seeds 2024--2028. All scores are multiplied by 100. Mean-corrupted columns average nine fixed conditions within each seed before seed aggregation.}\label{tab:primary}
+\end{table*}
+
+\subsection{Reference models and augmentation control}
+Under our protocol, five-seed SR-GNN averages 49.575 Recall@20 and 17.118 MRR@20 on Diginetica, compared with the originally reported 50.73 and 17.59 \citep{wu2019session}. Differences in preprocessing and evaluation prevent attributing this gap to the architecture alone.
+
+Table~\ref{tab:primary} reports the complete primary Recall/MRR comparison. SASRec exceeds SR-GNN on clean and mean-corrupted Recall@20 and MRR@20 in every paired seed on both datasets. Its clean Recall advantages are 2.634\pp{} on Diginetica and 2.769\pp{} on RetailRocket. It is the strongest measured reference, including lower relative degradation in the repeated comparison. This supports the implemented model under this protocol, not a universal claim that self-attention is intrinsically immune to noise.
+
+SR-GNN-DA is below the Diginetica backbone on the mean metrics. On RetailRocket it improves clean Recall by 0.236\pp{} and mean-corrupted Recall by 0.265\pp{}, with both directions positive in all five seeds. These gains are slightly larger than those of Unmasked Recency SSL. DA's RetailRocket MRR changes are small and mixed across seeds. Thus a simple supervised augmentation control is competitive, and a Recall gain alone cannot be attributed uniquely to the contrastive objective.
+
+\subsection{SSL and masking recovery}
+Unmasked Recency reduces Diginetica clean MRR by 0.323\pp{} and mean-corrupted MRR by 0.366\pp{} relative to SR-GNN. Masked Recency improves on Unmasked Recency by 0.303\pp{} clean MRR and 0.319\pp{} mean-corrupted MRR, with recovery in all five paired seeds. However, it remains about 0.020\pp{} below plain SR-GNN on mean clean MRR and 0.047\pp{} below on mean-corrupted MRR. \emph{Recovery from an unmasked penalty is not superiority over the backbone.}
+
+On RetailRocket, Unmasked Recency improves clean and mean-corrupted Recall by 0.196\pp{} and 0.203\pp{}, respectively, in all five seeds. This is the clearest repeatable positive SSL result. Mean MRR differences are approximately $-0.002$\pp{} clean and $-0.006$\pp{} corrupted. More correct items entering the top 20, particularly near the cutoff, can increase Recall without increasing reciprocal rank; other rank movements may offset those small contributions.
+
+Masked Recency and Masked Uniform have small, mixed differences across datasets and metrics. The evidence does not establish a consistent advantage from recency weighting or prove the two policies equivalent. Figure~\ref{fig:effects} displays the four SR-GNN interventions against their common backbone. SASRec is a separate architecture and is retained in Table~\ref{tab:primary} rather than conflated with these interventions.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.94\textwidth]{noise-sensitivity.png}
+\caption{Plain SR-GNN noise sensitivity. Lines show relative Recall@20 decrease under three corruption types; error bars are sample standard deviations across five seeds. Shared artifacts and targets support comparisons under this specific synthetic-noise protocol.}\label{fig:noise}
+\end{figure*}
+
+\subsection{Corruption severity and relative robustness}
+Figure~\ref{fig:noise} shows larger losses as corruption increases, with substitution consistently more damaging than deletion. At 20\% corruption, Diginetica's mean relative Recall drop is 17.716\% for substitution versus 2.255\% for deletion, about $7.9\times$. RetailRocket's corresponding drops are 11.100\% and 1.190\%. Mixed noise lies between them. Substitution supplies incorrect identities and alters transitions, which is a plausible explanation, but the experiment does not identify a particular failed attention or message-passing operation. Deletion/substitution eligibility also differs for very short prefixes.
+
+Higher corrupted accuracy is distinct from lower noise sensitivity. RetailRocket Unmasked Recency has a five-seed mean relative Recall drop of 3.989\%, compared with 4.014\% for SR-GNN, but improves the paired degradation in only two of five seeds. Mean relative MRR degradation is slightly worse: 4.193\% versus 4.180\%. Its repeatable absolute Recall gain therefore does not establish a general robustness improvement.
+
+On Diginetica, Masked Recency's mean Recall degradation is 6.503\%, versus 6.446\% for SR-GNN; its relative MRR degradation is also worse. The appendices and numerical supplement provide complete relative degradation results, corruption-specific summaries, and secondary NDCG and cutoff-10 metrics.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.91\textwidth]{paired-effects.png}
+\caption{Paired intervention effects versus plain SR-GNN. Points are means of five matched-seed differences; horizontal bars are sample standard deviations of those differences, not confidence intervals. Positive values favor the intervention. Diginetica does not improve overall; RetailRocket Recall gains are small and MRR changes remain close to zero.}\label{fig:effects}
+\end{figure*}

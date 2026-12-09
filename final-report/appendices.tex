@@ -1,0 +1,72 @@
+\section{Complete Run Inventory and Secondary Metrics}\label{app:inventory}
+The following register records every canonical training: 60 primary runs and nine additional seed-2028 settings. Scores are multiplied by 100; noisy scores average nine fixed corruptions. Supporting runs are not additional independent replications of the primary model means. U/M denote unmasked/masked, Rec/Uni denote recency/uniform, Sub denotes substitution, and N/S denote nearest/stochastic rounding.
+\begingroup\small\setlength{\tabcolsep}{5pt}
+\input{tables/run-register}
+\endgroup
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\input{tables/secondary-results}
+\caption{Secondary primary-study scores: five-seed mean $\pm$ sample standard deviation. N denotes NDCG. All cutoff-10 NDCG values and condition-specific scores are retained in the CSV supplement.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\input{tables/relative-drop}
+\caption{Relative decrease (\%) from clean performance, calculated within seed and averaged over nine corruptions. Lower is better; this differs from absolute noisy accuracy and percentage-point effects.}
+\end{table}
+\FloatBarrier
+\section{Corruption Conditions and Prefix Length}\label{app:conditions}
+The next table expands the plain SR-GNN sensitivity chart numerically. All six primary models' condition-level scores are retained in the CSV supplement. Length-stratified results reuse seed-2028 baseline/control checkpoints; they are not additional trainings. Short prefixes contain 1--3 clicks, medium 4--6, and long at least 7. The stored long-bucket upper bound is 1000; counts sum to the complete test population.
+
+Length-stratified evaluation was conducted during the baseline study for SR-GNN, SR-GNN-DA, and SASRec (Table~\ref{tab:length-stratified}). For SSL, we prioritized five-seed comparisons of overall accuracy and noise robustness because the observed effects were small and required repeated evaluation. Whether SSL benefits particular prefix-length groups remains an open question.
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{5pt}
+\input{tables/backbone-conditions}
+\caption{Plain SR-GNN per fixed corruption condition: five-seed mean $\pm$ sample standard deviation. Condition names encode type and requested ratio.}
+\end{table}
+\begin{table}[htbp]\centering\small
+\input{tables/stratified}
+\caption{Recorded clean scores by observed prefix length, from seed-2028 SR-GNN/SASRec/DA checkpoints. No cross-seed uncertainty is inferred.}\label{tab:length-stratified}
+\end{table}
+\FloatBarrier
+\section{Supporting Ablations and View Diagnostics}\label{app:supporting}
+All nine supporting observations use seed 2028. The main-text table gives their Recall/MRR scores. The plot adds the already-counted primary Unmasked Recency 20\%-nearest reference to complete the deletion grid; it does not add a tenth supporting run.
+\begin{table}[htbp]\centering\small
+\input{tables/supporting-extra}
+\caption{Supporting NDCG@20 and mean relative degradation (\%). R/MRR/N drops average nine corruptions.}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.88\textwidth]{supporting-budget-rounding.png}
+\caption{Seed-2028 Diginetica unmasked deletion settings. Differences are descriptive single-seed observations.}
+\end{figure}
+\begin{table}[htbp]\centering\small
+\input{tables/view-diagnostics}
+\caption{First-epoch seed-2028 diagnostics. Edited is the realized edit rate; zero deletion is a prefix fraction; distinct pair is eligibility under the actual view-difference check. Dashes indicate missing fields, not zero.}
+\end{table}
+Requested budgets, realized edits, zero-deletion prefixes, and identical pairs measure different quantities. Integer rounding, short prefixes, protected transitions, repeated edges, and matching draws affect them. Diagnostics are not evidence of learned representation collapse. Masking also changes negative-pool composition and effective loss scale, so the observed recovery has no uniquely isolated mechanism.
+\FloatBarrier
+\section{Computation and Historical Verification}\label{app:cost}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{5pt}
+\input{tables/costs}
+\caption{Recorded parameter counts, epoch durations including validation, total runtime, and peak allocated GPU memory: five-seed means $\pm$ sample standard deviations. GPU models are not consistently identified, so these are not hardware-controlled speed benchmarks.}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.87\textwidth]{recorded-training-cost.png}
+\caption{Recorded primary-study epoch durations. SSL adds training work but no inference-encoder parameters.}
+\end{figure}
+\begin{table}[htbp]\centering\small
+\input{tables/historical}
+\caption{Older Diginetica SR-GNN CPU/GPU verification records, excluded from canonical-run and independent-seed counts.}
+\end{table}
+The historical CPU/GPU verification runs are excluded from independent-seed counts and primary runtime summaries. The numerical supplement provides their available provenance, together with epoch histories, validation scores, selected epochs, software versions, and per-run memory and timing measurements. Computational costs cover completed runs only.
+\FloatBarrier
+\section{Reproducibility and Supplementary Materials}\label{app:provenance}
+\paragraph{Project repository.}
+The project repository contains the implementation, experiment configurations, results, and supplementary materials:\\
+\url{https://github.com/CSCI-566-SBR/Self-Supervised-Session-Graph-Recommendation-with-SR-GNN}.
+\paragraph{Frozen artifacts.}
+Frozen processed datasets for Diginetica and RetailRocket, including deletion-augmented training data, are hosted by the CSCI-566-SB organization on Hugging Face:\\
+\url{https://huggingface.co/CSCI-566-SB}.
+Dataset revisions and SHA-256 checksums are recorded in the experiment configurations and results in the project repository. Access to the private datasets requires permission.
+\paragraph{Experimental reproducibility.}
+Across all 69 runs, test-data checksums and example counts were checked for consistency between models, and clean-test scores were cross-checked between standard and robustness evaluations. Run configurations, dataset checksums, and available code-version and checkpoint information are provided in the numerical supplement.
+
+The exact training code version was not recorded for 52 runs, limiting their exact reproduction. Random seeds were fixed for each run, but deterministic GPU execution was not enforced; repeated training can therefore produce different results.
+\paragraph{Numerical supplement.}
+The numerical supplement contains the complete 69-run inventory and 690 clean or corrupted evaluations, each with six ranking metrics. It also provides repeated-seed summaries, paired effects, supporting ablations, training histories, run configurations, historical verification results, length-stratified evaluations, and available provenance. These materials are available in the \texttt{final-report} directory of the project repository linked above.

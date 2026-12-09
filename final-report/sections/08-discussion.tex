@@ -1,0 +1,20 @@
+\section{Discussion and Limitations}\label{sec:discussion}
+\subsection{What is supported by the evidence?}
+The positive SSL finding is a small, repeatable RetailRocket Recall gain. The diagnostic finding is Diginetica masking recovery relative to unmasked SSL. Neither establishes a general accuracy, MRR, or relative-robustness improvement. The simple DA control provides slightly larger RetailRocket Recall gains, and SASRec is stronger overall. Additional complexity is not justified merely by comparing an SSL variant with a weak or favorable single-seed reference.
+
+Different session lengths, item frequencies, graph topology, and view diversity could contribute to the dataset-dependent outcomes. These remain hypotheses: the experiments do not isolate a causal dataset property. Similarly, identical input pairs are not by themselves evidence that learned representations collapsed, and large substitution losses are not proof that a particular attention weight was poisoned.
+
+\subsection{Computation and provenance}
+SSL reuses one parameter set and adds no projection head, so its inference architecture and parameter count match SR-GNN. Training nevertheless requires additional graph encodings and a batch-similarity objective. The recorded five-seed mean epoch times are approximately 42.6 seconds for Diginetica SR-GNN versus 54.7--58.3 for its primary SSL variants, and 61.3 seconds for RetailRocket SR-GNN versus 101.2--105.7 for SSL. Epoch timing includes validation; different stopping points also affect total runtime. These are recorded costs, not controlled hardware-normalized benchmarks or production latency measurements. Detailed timing, memory, selected epochs, and historical CPU/GPU verification results appear in Appendix~\ref{app:cost}.
+
+GPU availability on USC CARC varied across runs, so we could not guarantee identical hardware conditions for all experiments. The reported training times and memory measurements therefore describe the observed computational costs rather than a controlled comparison of model efficiency.
+
+\subsection{Limits of generalization}
+The primary comparisons have five seeds, while the supporting configurations have one. No formal significance, equivalence, or multiple-comparison tests were performed. Consistent paired directions provide descriptive evidence rather than a universal guarantee. The experiment was not a preregistered, exhaustive search over SSL weight, temperature, protection rules, or all architecture-specific settings. Reported computational costs cover completed runs and exclude failed or aborted attempts.
+
+Our evaluation uses two closed-catalog datasets and synthetic corruptions with explicit minimum-length and target-exclusion rules. Frequency filtering precedes temporal splitting; unknown future items are dropped. These controls make the comparison interpretable within its protocol but do not establish robustness to real accidental browsing, changing catalogs, bots, or adaptive adversarial behavior. The assumed value of recency can also fail if the most recent click is itself accidental.
+
+Masking simultaneously changes eligible examples, negatives, and effective contrastive weight; DA changes both augmentation form and objective. Additional controls are required to attribute recovery uniquely to removal of identical pairs or gains uniquely to SSL. We also did not evaluate an online deployed service, product-metadata encoder, or controlled production inference latency.
+
+\subsection{Future work}
+A useful next step is to measure actual graph-view diversity by prefix length and repeated transitions, then design augmentations that create meaningful differences without erasing current intent. Separate controls for negative-pool size and loss scale would clarify masking's role. Further work should tune settings on validation data, evaluate more realistic noise and additional datasets, and predefine paired uncertainty analyses. Semantic substitution would require reliable product features and a separate evaluation; it should not be conflated with the random replacements studied here.
