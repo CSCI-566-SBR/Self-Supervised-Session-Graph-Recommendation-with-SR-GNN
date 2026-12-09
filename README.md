@@ -1,300 +1,212 @@
-# Self-Supervised-Session-Graph-Recommendation-with-SR-GNN
+# Self-Supervised Session-Graph Recommendation with SR-GNN
 
-## Prerequisites
+A controlled study of session-based recommendation under clickstream noise,
+comparing graph and sequential models with supervised augmentation and
+recency-aware contrastive learning.
 
-This project uses Python 3.12 and
-[`uv`](https://docs.astral.sh/uv/getting-started/installation/) for Python and
-dependency management.
+**University of Southern California · CSCI-566 · Fall 2026**
 
-Install `uv` on macOS or Linux:
+[Final report](final-report/README.md) ·
+[Report source](final-report/main.tex) ·
+[Poster](final-poster/CSCI%20566%20Poster.pdf) ·
+[Results and interpretation](docs/ssl.md) ·
+[Experiment records](experiments/)
 
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
+## Overview
 
-On Windows, run the following in PowerShell:
+Session recommenders predict the next item from a short browsing history,
+often without a persistent user profile. Missing clicks remove context, while
+unrelated clicks can distort the inferred intent. This project asks whether
+contrastive training that preserves recent interactions can make SR-GNN more
+accurate or less sensitive to these changes.
 
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
+The completed study includes **69 training runs** on **Diginetica** and
+**RetailRocket**: six primary models across five seeds (2024–2028), plus nine
+supporting ablations. Every run is evaluated on the clean test set and nine
+fixed corruption conditions, giving **690 clean/noisy evaluations**.
 
-Confirm that it is available:
+## Key findings
 
-```bash
-uv --version
-```
+- **SASRec is the strongest reference.** It achieves higher clean and mean
+  corrupted Recall@20 and MRR@20 than SR-GNN in every paired seed on both datasets.
+- **SSL has a small, repeatable RetailRocket Recall benefit.** Unmasked Recency
+  improves clean Recall by **0.196 percentage points** and mean corrupted Recall
+  by **0.203 points**, with gains in all five seeds. Mean MRR does not improve.
+- **Masking recovers much of the Diginetica SSL penalty.** Masked Recency gains
+  **0.303 points of clean MRR** over Unmasked Recency, but remains near or below
+  plain SR-GNN rather than establishing an improvement over it.
+- **Recency weighting has no consistent advantage over uniform sampling.**
+  Simple supervised deletion augmentation also produces slightly larger
+  RetailRocket Recall gains than the tested SSL intervention.
+- **Substitution is substantially more damaging than deletion.** The results
+  support dataset- and metric-dependent effects, not a general SSL accuracy or
+  robustness advantage.
 
-## Setup
+![SR-GNN noise sensitivity on Diginetica and RetailRocket](final-report/figures/noise-sensitivity.png)
 
-Clone the repository, enter its directory, and create the project environment:
+*Relative Recall@20 degradation of plain SR-GNN under fixed test corruptions.
+Error bars show sample standard deviation across five training seeds.*
 
-```bash
-uv sync
-```
+### Primary clean-test results
 
-`uv` reads `.python-version` and `uv.lock`, installs the required Python version
-when necessary, and creates a local `.venv` environment.
+Values are **mean ± sample standard deviation** across seeds 2024–2028,
+multiplied by 100. Differences between displayed scores are percentage points.
 
-## Common commands
+| Model | Diginetica Recall@20 | Diginetica MRR@20 | RetailRocket Recall@20 | RetailRocket MRR@20 |
+|---|---:|---:|---:|---:|
+| SR-GNN | 49.575 ± 0.159 | 17.118 ± 0.037 | 56.115 ± 0.116 | 32.174 ± 0.035 |
+| SR-GNN-DA | 49.484 ± 0.186 | 17.044 ± 0.048 | 56.351 ± 0.133 | 32.177 ± 0.038 |
+| SASRec | **52.209 ± 0.056** | **17.931 ± 0.040** | **58.883 ± 0.121** | **33.705 ± 0.058** |
+| Unmasked Recency SSL | 49.146 ± 0.083 | 16.795 ± 0.086 | 56.311 ± 0.179 | 32.172 ± 0.077 |
+| Masked Recency SSL | 49.461 ± 0.166 | 17.098 ± 0.038 | 56.269 ± 0.158 | 32.174 ± 0.057 |
+| Masked Uniform SSL | 49.524 ± 0.120 | 17.092 ± 0.013 | 56.266 ± 0.122 | 32.178 ± 0.053 |
 
-Run Python inside the project environment:
+See the [full five-seed summary](final-report/primary-summary.csv) for corrupted
+scores and relative degradation, and the [paired effects](final-report/paired-effects.csv)
+for comparisons within matching seeds. The nine conditions are averaged within
+each seed before aggregation. No formal significance or equivalence tests are claimed.
 
-```bash
-uv run python
-```
+## Models and experimental scope
 
-Verify that the project package can be imported:
+| Model / variant | Training approach | Evaluation scope |
+|---|---|---|
+| **SR-GNN** | Directed session graphs, gated propagation, and a local/global session readout; next-item loss only. | Five seeds on both datasets. |
+| **SASRec** | Causal self-attention over ordered prefixes, adapted to full-catalog next-item prediction. | Five seeds on both datasets. |
+| **SR-GNN-DA** | SR-GNN trained on fixed, offline click-deletion-augmented prefixes; no contrastive loss. | Five seeds on both datasets. |
+| **Unmasked Recency SSL** | Clean recommendation loss plus InfoNCE on recency-weighted edge-deletion views; all pairs enter SSL. | 20% nearest: five seeds on both datasets; additional Diginetica settings at seed 2028. |
+| **Masked Recency SSL** | Recency-weighted views with identical graph pairs excluded from InfoNCE. | 20% nearest: five seeds on both datasets. |
+| **Masked Uniform SSL** | The same masking rule, with uniformly sampled transition deletions. | 20% nearest: five seeds on both datasets. |
+| **Unmasked Uniform SSL** | Uniform edge-deletion views without identical-pair masking. | Diginetica, seed 2028: 10%/20% × nearest/stochastic rounding. |
+| **Masked Recency Substitution** | Earlier clicks replaced with training-vocabulary items; final click protected and graphs rebuilt. | 20% nearest: seed 2028 on both datasets. |
 
-```bash
-uv run python -c "import recsys; print('Hello from recsys!')"
-```
-
-Run all tests:
-
-```bash
-uv run python -m unittest discover -s tests -v
-```
-
-Add or remove a dependency:
-
-```bash
-uv add <package-name>
-uv remove <package-name>
-```
-
-Refresh the lockfile after manually editing `pyproject.toml`:
-
-```bash
-uv lock
-```
-
-## SR-GNN baseline
-
-Raw dataset preparation is kept separate from the model. The baseline reads a
-frozen processed-data directory containing:
-
-```text
-train.txt
-validation.txt
-test.txt
-item_mapping.pkl
-preprocessing_summary.json
-```
-
-Each split stores observed session prefixes and their held-out next-item
-targets. For example, `[17, 42, 81] -> 103` means that the model observes the
-first three items and learns to predict item `103`. The held-out target is not
-included in the input graph.
-
-The preprocessing team owns the raw-data-specific decisions, including the
-chronological split, filtering rules, item mapping, and prefix/target
-generation. Those decisions must be recorded in `preprocessing_summary.json`.
-The baseline validates the resulting artifact interface and records file
-checksums with each experiment, so every model can use the exact same processed
-examples.
-
-The frozen Diginetica configuration is
-[`configs/srgnn_diginetica_global_recursive.toml`](configs/srgnn_diginetica_global_recursive.toml).
-After downloading the pinned artifacts, run:
-
-```bash
-uv run python scripts/train.py \
-  --config configs/srgnn_diginetica_global_recursive.toml
-```
-
-The experiment selects its checkpoint using validation MRR@20, evaluates the
-test split after restoring that checkpoint, and writes the model checkpoint and
-experiment metadata to the configured output directory. Output directories are
-not silently overwritten.
-
-For the final repeated-seed baseline, run the same frozen configuration
-sequentially with five seeds:
-
-```bash
-uv run python scripts/run_seeds.py \
-  --config configs/srgnn_diginetica_global_recursive.toml \
-  --seeds 2028 2029 2030 2031 2032 \
-  --output-root experiments/srgnn_diginetica_global_recursive_multiseed
-```
-
-Each seed receives its own output directory. The runner writes `summary.json`
-with the individual values, mean, and sample standard deviation, and refuses to
-overwrite an existing output root.
-
-The current implementation has been exercised end to end with synthetic and
-frozen Diginetica artifacts. The accepted data protocol and pinned artifact
-revision are documented below.
-
-The first full single-seed Diginetica run reached **49.55% Recall@20** and
-**17.11% MRR@20** on the test split. It selected epoch 4 using validation
-MRR@20 and stopped after epoch 14. Configuration, provenance, limitations, and
-the comparison with the published SR-GNN result are recorded in
-[`docs/experiments.md`](docs/experiments.md).
-
-## Cluster execution
-
-See the [Slurm guide](scripts/slurm/README.md).
-
-## Dataset pipeline
-
-The data package creates separate clean and fixed-noise datasets that all use
-one validated model-facing interface. Full provenance, schemas, directory
-layout, Hugging Face reuse, and commands are in
-[`docs/data_pipeline.md`](docs/data_pipeline.md). The exact model-facing
-five-file contract is in
-[`docs/processed_data_interface.md`](docs/processed_data_interface.md).
-
-### Experiment roles
-
-| Experiment | Training input | Evaluation input | Purpose |
-|---|---|---|---|
-| Vanilla SR-GNN | Clean train/validation | Clean test | Graph-recommendation baseline |
-| Noise robustness | The same clean-trained model | Fixed deletion, substitution, and mixed-noise tests | Measure degradation under controlled input noise |
-| SSL SR-GNN | Clean examples with two graph views generated dynamically during training | Clean and fixed-noise tests | Compare uniform edge/item dropout with recency-aware dropout and InfoNCE |
-| SASRec | Clean train/validation | Clean and the same fixed-noise tests | Non-graph sequential control |
-
-Fixed noisy files are evaluation conditions, not separately trained models.
-Only test prefixes are changed; targets, training examples, and validation
-examples remain unchanged. Dynamic SSL graph perturbations are generated in
-memory during training and are not saved as dataset files.
-
-### Generate locally
-
-```bash
-uv run python -m recsys.data.pipeline --dataset diginetica \
-  --input ~/.rs_datasets/diginetica/train-item-views.csv \
-  --output-root data/processed/diginetica
-
-uv run python -m recsys.data.validate \
-  --data-dir data/processed/diginetica
-```
-
-The complete pipeline creates independently loadable directories:
+The SSL variants share the existing SR-GNN parameters across a clean graph and
+two augmented views. Recommendation loss uses every clean example; only the
+contrastive branch uses augmented graphs and optional identical-pair masking:
 
 ```text
-data/processed/<dataset>/
-├── clean/
-└── noisy/
-    ├── deletion_0.05/ ... deletion_0.20/
-    ├── substitution_0.05/ ... substitution_0.20/
-    └── mixed_0.05/ ... mixed_0.20/
+Clean prefix ─┬─ Clean graph → Shared SR-GNN → Recommendation loss
+              └─ Two views  → Shared SR-GNN → Pair selection → InfoNCE loss
+
+Total loss = Recommendation loss + λ × InfoNCE loss
 ```
 
-### Download frozen artifacts from Hugging Face
+Both uniform and recency edge deletion protect the final observed transition
+and use matched requested edit counts. The primary SSL settings are a **20%
+budget**, **nearest rounding**, **γ = 2**, **λ = 0.01**, and **τ = 0.2**.
+Masked InfoNCE retains only pairs whose graph inputs differ, filters both axes
+of the similarity matrix, and scales the loss by the eligible-pair fraction.
+Inference uses the ordinary SR-GNN recommendation path.
 
-The generated artifacts are stored in private datasets owned by the
-`CSCI-566-SB` Hugging Face organization. Accept the organization invitation
-and authenticate with your own Hugging Face account before downloading:
+## Quick start
 
-- [Diginetica processed artifacts](https://huggingface.co/datasets/CSCI-566-SB/srgnn-processed-diginetica),
-  pinned revision `ac9f069fb5305de9885a566301ddcc8f9317669e`
-- [RetailRocket processed artifacts](https://huggingface.co/datasets/CSCI-566-SB/srgnn-processed-retailrocket),
-  pinned revision `cb1487aa0566c97bc0b8a2def9a39f4fae45d8c6`
+### 1. Set up the environment
 
-Install the optional Hub dependency and authenticate once:
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+The repository pins the Python version and dependencies through
+`.python-version` and `uv.lock`.
 
 ```bash
-uv sync --extra hub
-uv run hf auth login
+git clone https://github.com/CSCI-566-SBR/Self-Supervised-Session-Graph-Recommendation-with-SR-GNN.git
+cd Self-Supervised-Session-Graph-Recommendation-with-SR-GNN
+uv sync --frozen
 ```
 
-Download and validate a frozen Diginetica snapshot:
+### 2. Download the processed datasets
+
+Frozen artifacts are hosted by the [CSCI-566-SB Hugging Face organization](https://huggingface.co/CSCI-566-SB).
+Access to the private datasets requires an authorized account. Authenticate,
+then download the pinned Diginetica and RetailRocket snapshots:
 
 ```bash
-uv run python -m recsys.data.hub download \
-  --repo-id CSCI-566-SB/srgnn-processed-diginetica \
-  --revision ac9f069fb5305de9885a566301ddcc8f9317669e \
-  --destination data/processed/diginetica
+uv run --frozen hf auth login
+uv run --frozen bash scripts/download_data.sh all
 ```
 
-Download RetailRocket:
+For raw-data preprocessing, dataset revisions, and the shared artifact format,
+see the [data pipeline](docs/data_pipeline.md) and
+[processed-data interface](docs/processed_data_interface.md).
+
+### 3. Train and evaluate
+
+This example trains Masked Recency SSL on Diginetica and evaluates the selected
+checkpoint on clean data and all nine corruption conditions. It uses a separate
+output directory to preserve the published seed-2028 results.
 
 ```bash
-uv run python -m recsys.data.hub download \
-  --repo-id CSCI-566-SB/srgnn-processed-retailrocket \
-  --revision cb1487aa0566c97bc0b8a2def9a39f4fae45d8c6 \
-  --destination data/processed/retailrocket
+uv run --frozen python scripts/train.py \
+  --config configs/srgnn_ssl_diginetica_final_recency_masked.toml \
+  --seed 2028 \
+  --output-dir experiments/srgnn_ssl_diginetica_reproduction_seed2028
+
+uv run --frozen python scripts/evaluate_robustness.py \
+  --config configs/eval_robustness_srgnn_ssl_diginetica_final_recency_masked.toml \
+  --output-dir experiments/srgnn_ssl_diginetica_reproduction_seed2028
 ```
 
-Pinning the revision makes every experiment use the same artifact bytes rather
-than silently picking up a later upload. Raw source CSVs are not uploaded.
-
-### Model ingestion
-
-All models ingest a clean or noisy condition through the same function:
-
-```python
-from recsys.data.processed import load_processed_dataset
-
-dataset = load_processed_dataset("data/processed/diginetica/clean")
-
-noisy_dataset = load_processed_dataset(
-    "data/processed/diginetica/noisy/mixed_0.10"
-)
-```
-
-Training-time edge, node, and recency-aware graph views are generated in memory
-by `recsys.data.graph_augmentations`; they are not static dataset artifacts.
-The split files use pickle for compatibility with the original SR-GNN format,
-so they must only be loaded from trusted project repositories.
-
-## Evaluation metrics
-
-Calculate the correct next item's rank once, then reuse it for whichever metrics
-and cutoffs you need. Each example has one correct target. Score columns correspond
-to `item_ids`; larger scores rank first, with ties resolved by smaller item ID.
-Item IDs do not need to be consecutive or start at zero.
-
-This complete example uses K=3 to make the results easy to check. The project's
-evaluation cutoffs are K=10 and K=20; each metric defaults to K=20.
-
-```python
-from recsys.evaluation import (
-    format_results,
-    get_target_ranks,
-    mrr_at_k,
-    ndcg_at_k,
-    recall_at_k,
-)
-
-item_ids = [40, 10, 30, 20]
-scores = [
-    [0.1, 0.9, 0.3, 0.5],
-    [0.8, 0.2, 0.4, 0.6],
-    [0.9, 0.8, 0.7, 0.6],
-]
-targets = [10, 30, 20]
-
-ranks = get_target_ranks(scores, targets, item_ids)  # [1, 3, 4]
-results = {
-    "Recall@3": recall_at_k(ranks, k=3),
-    "MRR@3": mrr_at_k(ranks, k=3),
-    "NDCG@3": ndcg_at_k(ranks, k=3),
-}
-print(format_results(results))
-```
-
-Output:
+Training selects the checkpoint with the highest **validation MRR@20** and
+evaluates the clean test set after restoring it. Robustness evaluation reuses
+that checkpoint across the fixed noisy conditions. Each experiment produces:
 
 ```text
-Recall@3: 66.67%
-MRR@3: 44.44%
-NDCG@3: 50.00%
+experiments/<run-name>/
+├── best_model.pt
+├── results.json
+└── robustness_results.json
 ```
 
-Call only the metrics you need. Reuse `ranks` with `k=10` or `k=20` without
-processing the scores again. Metric functions return fractions between 0 and 1;
-`format_results` displays only the supplied values as percentages, in their given
-order. It returns text, leaving printing or logging to the caller.
+Training requires a new output directory; choose another name when repeating
+the example. Checkpoints are excluded from Git. Other model and dataset
+configurations are available in [`configs/`](configs/).
 
-For batched predictions, extend one ranks list with each batch's
-`get_target_ranks(...)` result, then calculate metrics from that list. This counts
-each example equally, including misses and examples in a smaller final batch.
-Do not average batch metrics without weighting them by their example counts.
+### 4. Run tests
 
-Pass reusable sequences of numeric scores and integer IDs. Convert framework
-tensors to CPU lists before calling these utilities. All compared models must use
-the same test examples and candidate items. Exclude padding candidates and their
-score columns; previously observed items remain eligible. Targets must be present
-among candidates. Empty inputs, inconsistent dimensions, invalid ranks or cutoffs,
-and non-finite scores raise `ValueError`.
+```bash
+uv run --frozen python -m unittest discover -s tests -v
+```
+
+## Evaluation protocol
+
+- **Data splits:** complete sessions are assigned chronologically before
+  prefix expansion. Validation/test windows are seven days each for Diginetica
+  and fourteen days each for RetailRocket. The item vocabulary comes from
+  training data; recursive frequency filtering precedes the split.
+- **Fixed targets and noise:** only observed prefixes are corrupted. The
+  held-out next-item targets and evaluation populations stay fixed across
+  deletion, substitution, and mixed noise at 5%, 10%, and 20%.
+- **Ranking:** Recall, MRR, and NDCG are evaluated at 10 and 20 against the
+  full known catalog. Previously clicked items remain eligible because repeat
+  clicks are valid targets.
+- **Robustness:** absolute corrupted accuracy and relative degradation from
+  each model's clean score are reported separately. Higher noisy accuracy does
+  not automatically imply better retention.
+
+The [final report](final-report/README.md) documents the preprocessing
+qualifications, short-prefix safeguards, masking confounds, and reproducibility
+limitations alongside the complete results.
+
+## Repository guide
+
+| Location | Contents |
+|---|---|
+| [`src/recsys/`](src/recsys/) | Data pipeline, model implementations, training, and evaluation. |
+| [`configs/`](configs/) | Training and robustness-evaluation TOML configurations. |
+| [`experiments/`](experiments/) | Per-run JSON results and retained baseline diagnostics. |
+| [`final-report/`](final-report/README.md) | LaTeX report, figures, tables, and numerical supplement. |
+| [`final-poster/`](final-poster/) | Final presentation poster. |
+| [`docs/ssl.md`](docs/ssl.md) | Cross-dataset SSL results, ablations, and interpretation. |
+| [`docs/baseline.md`](docs/baseline.md) | SR-GNN implementation and model integration. |
+| [`scripts/README.md`](scripts/README.md) | Training, evaluation, and plotting utilities. |
+| [`scripts/slurm/README.md`](scripts/slurm/README.md) | CARC execution and multi-seed launchers. |
+| [`tests/`](tests/) | Unit and integration tests. |
+
+The report can be read and its tables inspected without private datasets or
+model checkpoints. To build the PDF, follow the [report instructions](final-report/README.md);
+compiled report PDFs are not tracked in Git. Raw datasets and generated data
+artifacts are also excluded.
+
+## Team
+
+Alekhya Nadimpalli · Bhaskar Mahajan · Rylan Nathan Lewis · Shwetha Sadanand · Yash Jain
+
+Individual contributions are documented in the report's
+[team contribution statement](final-report/contributions.tex).
